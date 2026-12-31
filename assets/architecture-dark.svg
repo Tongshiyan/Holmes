@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 500" width="1280" height="500" role="img" aria-label="Holmes 221B Four-Track Orthogonal Forensics Architecture">
+  <style>
+    @keyframes packetFlow { to { stroke-dashoffset: -28; } }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .flow-line { stroke-dasharray: 8 6; animation: packetFlow 1.6s linear infinite; }
+    .pulse-dot { animation: pulseDot 2.4s ease-in-out infinite; }
+  </style>
+  <defs>
+    <linearGradient id="archBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080C14"/>
+      <stop offset="100%" stop-color="#0F1624"/>
+    </linearGradient>
+    <linearGradient id="mapBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5D084"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#F5D084"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A78BFA"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#34D399"/>
+    </marker>
+    <clipPath id="inCardClip">
+      <rect x="28" y="138" width="204" height="236" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <rect x="6" y="6" width="1268" height="488" rx="20" fill="url(#archBg)" stroke="#334666" stroke-width="1.3"/>
+
+  <!-- Top Header Strip -->
+  <circle cx="34" cy="36" r="5" fill="#F5D084" class="pulse-dot"/>
+  <text x="48" y="40.5" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#F8FAFC" letter-spacing="1.2">FOUR-TRACK ORTHOGONAL FORENSICS ARCHITECTURE</text>
+  <rect x="920" y="22" width="328" height="26" rx="13" fill="#2B2212" stroke="#6B4E1B" stroke-width="1"/>
+  <text x="1084" y="39" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#F5D084" letter-spacing="0.8">NO PROMPT ANCHORING · ZERO GPU RUNTIME</text>
+  <line x1="28" y1="60" x2="1252" y2="60" stroke="#24324A" stroke-width="1"/>
+
+  <!-- COLUMN 1: INPUT + TURN-0 (header cleanly clipped inside outer stroke) -->
+  <g>
+    <rect x="28" y="138" width="204" height="236" rx="16" fill="#111827"/>
+    <g clip-path="url(#inCardClip)">
+      <rect x="28" y="138" width="204" height="34" fill="#172136"/>
+      <line x1="28" y1="172" x2="232" y2="172" stroke="#24324A" stroke-width="1"/>
+    </g>
+    <rect x="28" y="138" width="204" height="236" rx="16" fill="none" stroke="#334666" stroke-width="1.3"/>
+    <text x="130" y="159.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#F5D084" letter-spacing="0.9">INPUT + TURN-0</text>
+
+    <text x="44" y="198" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Any Candidate Image</text>
+    <text x="44" y="218" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#8B9BB4">Raw · Social Stripped</text>
+    <text x="44" y="235" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#8B9BB4">JPEG Q55 · WebP · Blur · 0.6×</text>
+
+    <line x1="44" y1="254" x2="216" y2="254" stroke="#24324A" stroke-width="1"/>
+
+    <text x="44" y="278" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">Turn-0 Provenance</text>
+    <rect x="44" y="290" width="172" height="24" rx="6" fill="#172136" stroke="#24324A" stroke-width="1"/>
+    <text x="54" y="306" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#CBD5E1">C2PA · GB 45438-2025</text>
+    <rect x="44" y="322" width="172" height="24" rx="6" fill="#172136" stroke="#24324A" stroke-width="1"/>
+    <text x="54" y="338" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#CBD5E1">JPEG Q_est · OCR Marks</text>
+  </g>
+
+  <!-- BEZIER FAN-OUT CONNECTORS (Solid base + animated pulse overlay) -->
+  <path d="M 232 210 C 264 210, 256 128, 288 128" fill="none" stroke="#F5D084" stroke-width="1.8" opacity="0.35"/>
+  <path d="M 232 210 C 264 210, 256 128, 288 128" fill="none" stroke="#F5D084" stroke-width="2" class="flow-line" marker-end="url(#arrowGold)"/>
+
+  <path d="M 232 256 L 288 256" fill="none" stroke="#38BDF8" stroke-width="1.8" opacity="0.35"/>
+  <path d="M 232 256 L 288 256" fill="none" stroke="#38BDF8" stroke-width="2" class="flow-line" marker-end="url(#arrowCyan)"/>
+
+  <path d="M 232 302 C 264 302, 256 384, 288 384" fill="none" stroke="#A78BFA" stroke-width="1.8" opacity="0.35"/>
+  <path d="M 232 302 C 264 302, 256 384, 288 384" fill="none" stroke="#A78BFA" stroke-width="2" class="flow-line" marker-end="url(#arrowViolet)"/>
+
+  <!-- COLUMN 2: THREE ORTHOGONAL PARALLEL TRACKS -->
+  <!-- Track 1 (Gold) -->
+  <g>
+    <rect x="294" y="76" width="466" height="104" rx="15" fill="#111827" stroke="#6B4E1B" stroke-width="1.4"/>
+    <rect x="294" y="92" width="4" height="72" rx="2" fill="#F5D084"/>
+    <rect x="312" y="88" width="194" height="22" rx="11" fill="#2B2212" stroke="#6B4E1B" stroke-width="1"/>
+    <text x="409" y="102.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#F5D084" letter-spacing="0.7">TRACK 1 · SEMANTIC VLM</text>
+    <text x="744" y="102.5" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#8B9BB4">PARALLEL 2-VIEW</text>
+    <text x="312" y="131" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Holistic Intuition + 1:1 Natural-Color Detail Crops</text>
+    <text x="312" y="151" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" fill="#CBD5E1">Pass-1A Global + Pass-1B ForensicZoom · 2× Lanczos · In-Focus Crop</text>
+    <text x="312" y="169" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#8B9BB4">Pass-2 Blind Arbiter (0.85·med + 0.15·mean) · Pass-3 Face Audit (|Δz| ≤ 0.80)</text>
+  </g>
+
+  <!-- Orthogonal Isolation Firewall #1 -->
+  <line x1="306" y1="192" x2="748" y2="192" stroke="#334666" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="408" y="183" width="238" height="18" rx="9" fill="#0F1624" stroke="#24324A" stroke-width="1"/>
+  <text x="527" y="195" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#8B9BB4" letter-spacing="0.8">STRICT ORTHOGONAL ISOLATION</text>
+
+  <!-- Track 2 (Cyan) -->
+  <g>
+    <rect x="294" y="204" width="466" height="104" rx="15" fill="#111827" stroke="#1B4E73" stroke-width="1.4"/>
+    <rect x="294" y="220" width="4" height="72" rx="2" fill="#38BDF8"/>
+    <rect x="312" y="216" width="212" height="22" rx="11" fill="#0C2538" stroke="#1B4E73" stroke-width="1"/>
+    <text x="418" y="230.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#38BDF8" letter-spacing="0.7">TRACK 2 · PURE-CPU PHYSICS</text>
+    <text x="744" y="230.5" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#38BDF8">~120ms · ZERO TRAINING</text>
+    <text x="312" y="259" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Codec-Invariant Fourier, Optics &amp; Seam Forensics</text>
+    <text x="312" y="279" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" fill="#CBD5E1">7-View 2D Dihedral (M − M_EE) Odd-8 · Rayleigh PLV-16 · H4 Comb</text>
+    <text x="312" y="297" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#8B9BB4">Multi-Scale Bayer CFA Veto · 228KB YuNet Face X-Ray · nyq_md</text>
+  </g>
+
+  <!-- Orthogonal Isolation Firewall #2 (Symmetric!) -->
+  <line x1="306" y1="320" x2="748" y2="320" stroke="#334666" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="408" y="311" width="238" height="18" rx="9" fill="#0F1624" stroke="#24324A" stroke-width="1"/>
+  <text x="527" y="323" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#8B9BB4" letter-spacing="0.8">ZERO CROSS-TRACK LEAKAGE</text>
+
+  <!-- Track 3 (Violet) -->
+  <g>
+    <rect x="294" y="332" width="466" height="104" rx="15" fill="#111827" stroke="#48367A" stroke-width="1.4"/>
+    <rect x="294" y="348" width="4" height="72" rx="2" fill="#A78BFA"/>
+    <rect x="312" y="344" width="208" height="22" rx="11" fill="#1F1938" stroke="#48367A" stroke-width="1"/>
+    <text x="416" y="358.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#A78BFA" letter-spacing="0.7">TRACK 3 · EFFORT SVD-LORA</text>
+    <text x="744" y="358.5" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#A78BFA">PARALLEL · 0.0s NET</text>
+    <text x="312" y="387" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Dual-Encoder W8A32 Pure-CPU ONNX Visual Probe</text>
+    <text x="312" y="407" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" fill="#CBD5E1">0.65 CLIP-ViT-L/336 + 0.35 DINOv2-ViT-L/392 (r=32 Residual)</text>
+    <text x="312" y="425" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#8B9BB4">Lossless MatMulNBits W8A32 (r ≥ 0.9996) · Pixel-Aligned Inferno Map</text>
+  </g>
+
+  <!-- BEZIER FAN-IN CONNECTORS INTO 3 DISTINCT PORTS (y=206, 256, 306) -->
+  <path d="M 760 128 C 792 128, 788 206, 816 206" fill="none" stroke="#F5D084" stroke-width="1.8" opacity="0.35"/>
+  <path d="M 760 128 C 792 128, 788 206, 816 206" fill="none" stroke="#F5D084" stroke-width="2" class="flow-line" marker-end="url(#arrowGold)"/>
+
+  <path d="M 760 256 L 816 256" fill="none" stroke="#38BDF8" stroke-width="1.8" opacity="0.35"/>
+  <path d="M 760 256 L 816 256" fill="none" stroke="#38BDF8" stroke-width="2" class="flow-line" marker-end="url(#arrowCyan)"/>
+
+  <path d="M 760 384 C 792 384, 788 306, 816 306" fill="none" stroke="#A78BFA" stroke-width="1.8" opacity="0.35"/>
+  <path d="M 760 384 C 792 384, 788 306, 816 306" fill="none" stroke="#A78BFA" stroke-width="2" class="flow-line" marker-end="url(#arrowViolet)"/>
+
+  <!-- COLUMN 3: TRACK 4 BAYESIAN MAP -->
+  <g>
+    <rect x="822" y="122" width="218" height="268" rx="16" fill="#111827" stroke="url(#mapBorder)" stroke-width="1.8"/>
+    <rect x="838" y="138" width="142" height="22" rx="11" fill="#0E2A22" stroke="#1D5E4B" stroke-width="1"/>
+    <text x="909" y="152.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#34D399" letter-spacing="0.7">TRACK 4 · FUSION</text>
+
+    <text x="838" y="188" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#F8FAFC">Bayesian Log-Odds</text>
+    <text x="838" y="208" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#34D399">MAP Arbitrator</text>
+
+    <rect x="838" y="222" width="186" height="32" rx="8" fill="#172136" stroke="#334666" stroke-width="1"/>
+    <text x="931" y="242" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#F5D084">z = 0.78·z₃ₜ + 0.22·zₚ</text>
+
+    <text x="838" y="276" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#CBD5E1">• 4-Hypothesis Posterior</text>
+    <text x="838" y="296" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#CBD5E1">• Zero-Leakage Calibrated</text>
+    <text x="838" y="320" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#8B9BB4" letter-spacing="0.6">DEGRADATION SHIELDS</text>
+    <rect x="838" y="330" width="186" height="42" rx="8" fill="#2B2212" stroke="#6B4E1B" stroke-width="1"/>
+    <text x="931" y="347" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#F5D084">Q ≤ 64 · WebP VP8</text>
+    <text x="931" y="363" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#F5D084">Gaussian Blur · 0.6× Scale</text>
+  </g>
+
+  <!-- CONNECTOR Col 3 -> Col 4 -->
+  <path d="M 1040 256 L 1068 256" fill="none" stroke="#34D399" stroke-width="2" opacity="0.35"/>
+  <path d="M 1040 256 L 1068 256" fill="none" stroke="#34D399" stroke-width="2.2" class="flow-line" marker-end="url(#arrowEmerald)"/>
+
+  <!-- COLUMN 4: OUTPUT ARTIFACTS (widened to 180px for comfortable padding) -->
+  <g>
+    <rect x="1074" y="106" width="180" height="300" rx="16" fill="#111827" stroke="#334666" stroke-width="1.3"/>
+    <text x="1164" y="132" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#F8FAFC" letter-spacing="0.9">OUTPUT DOSSIER</text>
+    <line x1="1090" y1="144" x2="1238" y2="144" stroke="#24324A" stroke-width="1"/>
+
+    <rect x="1088" y="158" width="152" height="50" rx="10" fill="#2B2212" stroke="#6B4E1B" stroke-width="1"/>
+    <text x="1100" y="178" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#F5D084">4-Class Verdict</text>
+    <text x="1100" y="196" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">Real · AIGC · Edit · Swap</text>
+
+    <rect x="1088" y="218" width="152" height="50" rx="10" fill="#1F1938" stroke="#48367A" stroke-width="1"/>
+    <text x="1100" y="238" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#A78BFA">Inferno Heatmap</text>
+    <text x="1100" y="256" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">Pixel Map + Peak Box</text>
+
+    <rect x="1088" y="278" width="152" height="50" rx="10" fill="#0C2538" stroke="#1B4E73" stroke-width="1"/>
+    <text x="1100" y="298" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#38BDF8">4-Track Telemetry</text>
+    <text x="1100" y="316" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">Calibrated Sub-Scores</text>
+
+    <rect x="1088" y="338" width="152" height="50" rx="10" fill="#0E2A22" stroke="#1D5E4B" stroke-width="1"/>
+    <text x="1100" y="358" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#34D399">1:1 Crops &amp; PDF</text>
+    <text x="1100" y="376" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">Before/After Dossier</text>
+  </g>
+
+  <line x1="28" y1="454" x2="1252" y2="454" stroke="#24324A" stroke-width="1"/>
+  <text x="640" y="478" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#8B9BB4">Warm Pure-CPU ONNX Daemon (1.1 GB RSS · 2 vCPU)  ·  39 MB FP16 Effort Adapters in weights/  ·  Zero Private Models</text>
+</svg>

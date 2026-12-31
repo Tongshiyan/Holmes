@@ -34,6 +34,10 @@ except Exception:
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import forensic_tools as ft
+try:
+    import visual_probe as vp
+except Exception:
+    vp = None  # type: ignore
 
 ENGINE_DIR = Path(__file__).resolve().parent
 _LOCAL_RT = ENGINE_DIR.parent / "runtime"
@@ -680,6 +684,16 @@ def run_single_case(
             and (regime_pre != "low_res_video_or_crop" or low_gan_pre < (66.0 if is_crisp_raw_pre else 58.0))
         )
 
+        def _run_visual_probe() -> dict[str, Any] | None:
+            if vp is None or not fuse_physics or prov_pre in ("DEFINITE_AI_PROVENANCE", "LOCAL_AI_EDIT_PROVENANCE"):
+                return None
+            hm_out = (Path(artifact_dir) / "neural_heatmap.jpg") if artifact_dir else None
+            try:
+                return vp.analyze_visual_probe(img_path, heatmap_out=hm_out)
+            except Exception as _vp_err:
+                return {"available": False, "reason": f"{type(_vp_err).__name__}: {str(_vp_err)[:120]}"}
+
+        vp_obj: dict[str, Any] | None = None
         p1b = None
         p1b_focus_kind = None
         if run_p1b:
@@ -747,13 +761,32 @@ def run_single_case(
             p1b_dir = tmp_dir / "p1b"
             p1a_dir.mkdir(exist_ok=True)
             p1b_dir.mkdir(exist_ok=True)
-            with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pex:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pex:
                 fa = pex.submit(_run_p1_with_retry, cfg, p1a_dir, _emit_stream if stream_events else None)
                 fb = pex.submit(_run_p1_with_retry, p1b_cfg, p1b_dir, None)
+                fv = pex.submit(_run_visual_probe)
                 p1 = fa.result()
                 p1b = fb.result()
+                vp_obj = fv.result()
         else:
-            p1 = _run_p1_with_retry(cfg, tmp_dir, _emit_stream if stream_events else None)
+            with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pex:
+                fa = pex.submit(_run_p1_with_retry, cfg, tmp_dir, _emit_stream if stream_events else None)
+                fv = pex.submit(_run_visual_probe)
+                p1 = fa.result()
+                vp_obj = fv.result()
+
+        if vp_obj and vp_obj.get("available"):
+            prefill_data["visual_probe"] = vp_obj
+            _emit_stream({"event": "visual_probe", "visual_probe": vp_obj})
+            if artifact_dir and vp_obj.get("heatmap_path") and Path(vp_obj["heatmap_path"]).is_file():
+                vp_boxes = (
+                    [{"box": vp_obj["peak_box_0_1000"], "label": f"神经探针高热疑点 ({vp_obj.get('predicted_subtype_cn', 'AI异常')})", "tool": "visual_probe"}]
+                    if vp_obj.get("peak_box_0_1000") and float(vp_obj.get("probe_prob", 0.0)) >= 45.0 else []
+                )
+                hm_hint = f"Track-3 双编码器 Effort 神经热力图 (综合 {vp_obj['probe_prob']}% · {vp_obj.get('predicted_subtype_cn', '')})"
+                hm_rec = {"name": "neural_heatmap.jpg", "tool": "visual_probe", "hint": hm_hint, "boxes": vp_boxes}
+                saved_artifacts.append(hm_rec)
+                _emit_stream({"event": "artifact", "tool": "visual_probe", "file": "neural_heatmap.jpg", "hint": hm_hint, "boxes": vp_boxes})
 
         verdict_obj = p1["verdict_obj"]
         pass2_info = None
@@ -994,6 +1027,23 @@ def run_single_case(
             verdict_obj["vae_rolloff_prob"] = phys_obj.get("vae_rolloff_prob")
             verdict_obj["plv16_prob"] = phys_obj.get("plv16_prob")
             verdict_obj["physics_flags"] = phys_obj.get("physics_flags") or []
+            verdict_obj["fused_3track_prob"] = cal_fused
+            # v35 Track-4 Orthogonal Dual-Encoder Effort SVD-LoRA (CLIP-L/336 + DINOv2-L/392 W8A32 ONNX):
+            #   Frozen dev300-only constants (b0=+0.617 inside visual_probe, alpha=0.22, clip [-4.2, +4.2]).
+            #   Strictly skipped when hard C2PA/GB45438/EXIF AI provenance already established.
+            if vp_obj and vp_obj.get("available"):
+                verdict_obj["visual_probe_prob"] = vp_obj.get("probe_prob")
+                verdict_obj["visual_probe_logit_cal"] = vp_obj.get("probe_logit_cal")
+                verdict_obj["visual_probe_per_model"] = vp_obj.get("per_model_prob") or {}
+                verdict_obj["visual_probe_subtype"] = vp_obj.get("predicted_subtype")
+                verdict_obj["visual_probe_subtype_cn"] = vp_obj.get("predicted_subtype_cn")
+                verdict_obj["visual_probe_peak_box"] = vp_obj.get("peak_box_0_1000")
+                if fuse_meta.get("winning_hypothesis") != "PROVENANCE_HARD_PROOF":
+                    z_3t = _logit_prob(float(cal_fused), 1.5, 98.5)
+                    z_vp = max(-4.2, min(4.2, float(vp_obj["probe_logit_cal"])))
+                    z_4t = 0.78 * z_3t + 0.22 * z_vp
+                    cal_fused = int(round(100.0 / (1.0 + math.exp(-max(-12.0, min(12.0, z_4t))))))
+                    raw_fused = int(round(0.78 * float(raw_fused) + 0.22 * float(vp_obj["probe_prob"])))
             verdict_obj["fused_raw_prob"] = raw_fused
             verdict_obj["fused_fake_prob"] = cal_fused
             if fuse_meta.get("heavy_jpeg_gated"):

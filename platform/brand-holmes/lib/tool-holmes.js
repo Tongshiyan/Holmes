@@ -15,8 +15,7 @@ let defineTool;
 try {
   ({ defineTool } = await import('@deepseek-ai/dsh-tools'));
 } catch {
-  const localRt = path.resolve(fileURLToPath(new URL('../../..', import.meta.url)), 'runtime');
-  const rt = process.env.REVIEW_DSH_RT || (fs.existsSync(path.join(localRt, 'node_modules')) ? localRt : '/opt/review-dsh-runtime');
+  const rt = process.env.REVIEW_DSH_RT || '/root/.cache/review-dsh-runtime';
   ({ defineTool } = await import(pathToFileURL(`${rt}/node_modules/@deepseek-ai/dsh-tools/lib/index.js`).href));
 }
 
@@ -25,6 +24,7 @@ export const inject = ['tools', 'attachments'];
 
 const TOOL_LABELS = {
   inspect_metadata_and_compression: 'Turn-0 隐式溯源、压缩画像与纯 CPU 光学/VAE 物理分析',
+  visual_probe: 'Track-3 双编码器 Effort 视觉探针 (CLIP-L/336 + DINOv2-L/392) 与神经异常热力图',
   scan_watermarks_and_ocr: '四角显式 AI 水印 OCR',
   detail_focus: '1:1 自然色人脸/SRM 局部细节自动聚焦切片',
   inspect_text_anomalies: 'TextPecker 文字笔画畸变取证',
@@ -204,6 +204,30 @@ function createHolmesProjector(tracker) {
           _label: 'Turn-0 隐式溯源与显式水印初检',
           provenance_status: meta.provenance_status || 'STRIPPED_NEUTRAL',
           q_est: cp.q_est ?? null,
+        },
+        summaryLines.join('\n'),
+        activeStageSubId || undefined,
+        false
+      );
+      return;
+    }
+
+    if (kind === 'visual_probe') {
+      const vp = ev.visual_probe || {};
+      const perModel = vp.per_model_prob && typeof vp.per_model_prob === 'object'
+        ? Object.entries(vp.per_model_prob).map(([k, v]) => `${k}=${v}%`).join(' | ')
+        : '';
+      const summaryLines = [
+        `开源双编码器 Effort 探针综合伪造概率: ${vp.probe_prob ?? '-'}% (${vp.predicted_subtype_cn || vp.predicted_subtype || '-'})`,
+        perModel ? `编码器明细: ${perModel}` : '',
+        `空间热力峰值: ${vp.patch_peak_prob != null ? `${Math.round(Number(vp.patch_peak_prob) * 100)}%` : '-'}`,
+      ].filter(Boolean);
+      tracker.emitInstant(
+        'visual_probe',
+        {
+          _label: 'Track-3 开源双编码器 Effort 纯 CPU 视觉探针',
+          probe_prob: vp.probe_prob ?? null,
+          subtype: vp.predicted_subtype ?? null,
         },
         summaryLines.join('\n'),
         activeStageSubId || undefined,
@@ -403,7 +427,13 @@ function buildHumanSummary(report) {
     }
     tParts.push(pStr);
   }
-  if (tParts.length > 0) lines.push(`三轨正交取证遥测: ${tParts.join(' | ')}`);
+  if (report.visual_probe_prob != null) {
+    const pm = report.visual_probe_per_model && typeof report.visual_probe_per_model === 'object'
+      ? Object.entries(report.visual_probe_per_model).map(([k, v]) => `${k} ${v}%`).join(' / ')
+      : '';
+    tParts.push(`开源视觉探针=${report.visual_probe_prob}%${pm ? ` (${pm})` : ''}${report.visual_probe_subtype_cn ? ` [${report.visual_probe_subtype_cn}]` : ''}`);
+  }
+  if (tParts.length > 0) lines.push(`四轨正交取证遥测: ${tParts.join(' | ')}`);
   if (Array.isArray(report.physics_flags) && report.physics_flags.length > 0) {
     lines.push(`纯CPU物理异常信号: ${report.physics_flags.join('；')}`);
   }
@@ -689,6 +719,12 @@ export function createHolmesInvestigateTool(ctx, options = {}) {
           vae_rolloff_prob: vo.vae_rolloff_prob ?? optPhys.vae_rolloff_prob ?? null,
           plv16_prob: vo.plv16_prob ?? optPhys.plv16_prob ?? null,
           physics_flags: Array.isArray(vo.physics_flags) ? vo.physics_flags : (Array.isArray(optPhys.physics_flags) ? optPhys.physics_flags : []),
+          visual_probe_prob: vo.visual_probe_prob ?? finalResult.prefill?.visual_probe?.probe_prob ?? null,
+          visual_probe_per_model: vo.visual_probe_per_model ?? finalResult.prefill?.visual_probe?.per_model_prob ?? null,
+          visual_probe_subtype: vo.visual_probe_subtype ?? finalResult.prefill?.visual_probe?.predicted_subtype ?? null,
+          visual_probe_subtype_cn: vo.visual_probe_subtype_cn ?? finalResult.prefill?.visual_probe?.predicted_subtype_cn ?? null,
+          visual_probe_peak_box: vo.visual_probe_peak_box ?? finalResult.prefill?.visual_probe?.peak_box_0_1000 ?? null,
+          fused_3track_prob: vo.fused_3track_prob ?? null,
           fused_raw_prob: vo.fused_raw_prob ?? null,
           fused_fake_prob: vo.fused_fake_prob ?? null,
           domain_tag: vo.domain_tag || '',

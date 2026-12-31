@@ -19,7 +19,8 @@ window.__ModuleLoader__.load({
 		const TOOL_LIVE_LABELS = {
 			stage_evidence_intake: "Turn-0 隐式溯源、水印与纯 CPU 光学/VAE 物理分析...",
 			turn0_prefill: "正在提取 C2PA / GB 45438-2025 与 SRM-KV / Haar / VAE 物理频谱...",
-			stage_visual_forensics_loop: "Pass-1 并行双视角视觉鉴真（全局直觉 ∥ 1:1 细节聚焦）...",
+			stage_visual_forensics_loop: "Pass-1 并行三路取证（全局 MLLM ∥ 1:1 细节 ∥ Effort 双编码器探针）...",
+			visual_probe: "Track-3 开源双编码器 Effort 视觉探针与神经异常热力图完成",
 			stage_micro_forensics_pass2: "Pass-2 分歧/边界样本 1:1 显微工具独立仲裁中...",
 			stage_borderline_pass3: "Pass-3 边界人脸深审（中等推理深度 · 对称控辩复核中）...",
 			stage_blind_pass2: "盲审复核裁判独立去偏核验中...",
@@ -29,10 +30,11 @@ window.__ModuleLoader__.load({
 			inspect_region: "正在执行 1:1 无损局部高清放大...",
 			analyze_local_tamper_signals: "JPEG Ghost / BAG / NLF 局部篡改扫描...",
 			read_panels: "正在分片精读多格拼图 / 长图细节...",
-			holmes_reasoning: "贝克街 221B 三轨正交取证推理综合分析中...",
+			holmes_reasoning: "贝克街 221B 四轨正交取证推理综合分析中...",
 		};
 
 		const TOOL_SHORT_NAMES = {
+			visual_probe: "神经异常热力图 (Effort 探针)",
 			detail_focus: "1:1 局部/人脸自动聚焦",
 			inspect_text_anomalies: "TextPecker 文字笔画",
 			inspect_face_and_boundary: "ForensicZoom 人脸/双瞳",
@@ -391,6 +393,13 @@ window.__ModuleLoader__.load({
 			const optPhys = report.prefill?.optical_physics || {};
 			const vlmP = report.vlm_fake_prob;
 			const physP = report.physics_fake_prob ?? optPhys.physics_anomaly_prob;
+			const vpObj = report.prefill?.visual_probe || {};
+			const vpP = report.visual_probe_prob ?? vpObj.probe_prob;
+			const vpPerModel = report.visual_probe_per_model ?? vpObj.per_model_prob;
+			const vpSubCn = report.visual_probe_subtype_cn ?? vpObj.predicted_subtype_cn;
+			const vpSubStr = vpPerModel && typeof vpPerModel === "object"
+				? Object.entries(vpPerModel).map(([k, v]) => `${k} ${v}%`).join(" / ")
+				: "";
 			const optP = report.optical_coupling_prob ?? optPhys.optical_coupling_prob;
 			const vaeP = report.vae_rolloff_prob ?? optPhys.vae_rolloff_prob;
 			const plvP = report.plv16_prob ?? optPhys.plv16_prob;
@@ -489,12 +498,12 @@ window.__ModuleLoader__.load({
     </div>
 
     <div>
-      <h3 class="sec-title">一、三轨正交取证遥测与 Turn-0 物理画像（v33 7-View 2D Dihedral & Multi-Scale Forensic-Apex · 零私有重型模型）</h3>
+      <h3 class="sec-title">一、四轨正交取证遥测与 Turn-0 物理画像（Holmes v35 · 零私有重型模型）</h3>
       <div class="meta-grid">
-        <div class="meta-cell"><div class="k">分辨率物理分域 / 优胜假设</div><div class="v">${escapeHtml(regimeLabel)} · ${escapeHtml(hypLabel)}</div></div>
         <div class="meta-cell"><div class="k">Track-1 MLLM 双视角 + 边界深审</div><div class="v">${vlmP != null ? `${escapeHtml(vlmP)}%${report.p1a_holistic_prob != null && report.p1b_detail_prob != null ? ` (全局${report.p1a_holistic_prob}% ∥ 细节${report.p1b_detail_prob}%)` : ""}${report.p3_borderline_triggered && report.p3_borderline_prob != null ? ` · 边界深审 P3 ${report.p3_borderline_prob}%` : (report.p1a_effort === "medium" ? " · 深度人像推理" : "")}` : "-"}</div></div>
-        <div class="meta-cell"><div class="k">Track-2 纯CPU光学/VAE/PLV/FaceXRay物理</div><div class="v">${physP != null ? `${escapeHtml(physP)}%${escapeHtml(track2Sub)}${guardBadges ? ` · ${escapeHtml(guardBadges)}` : ""}` : "-"}</div></div>
-        <div class="meta-cell"><div class="k">隐式溯源 / JPEG 质量</div><div class="v">${escapeHtml(meta.provenance_status || "STRIPPED_NEUTRAL")} · Q${escapeHtml(cp.q_est ?? "?")}</div></div>
+        <div class="meta-cell"><div class="k">Track-2 纯CPU光学/2D二面体/PLV物理</div><div class="v">${physP != null ? `${escapeHtml(physP)}%${escapeHtml(track2Sub)}${guardBadges ? ` · ${escapeHtml(guardBadges)}` : ""}` : "-"}</div></div>
+        <div class="meta-cell"><div class="k">Track-3 开源双编码器 Effort 视觉探针</div><div class="v">${vpP != null ? `${escapeHtml(vpP)}%${vpSubCn ? ` [${escapeHtml(vpSubCn)}]` : ""}${vpSubStr ? ` (${escapeHtml(vpSubStr)})` : ""}` : "-"}</div></div>
+        <div class="meta-cell"><div class="k">分域假设 / 隐式溯源 / JPEG 质量</div><div class="v">${escapeHtml(regimeLabel)} · ${escapeHtml(meta.provenance_status || "STRIPPED_NEUTRAL")} · Q${escapeHtml(cp.q_est ?? "?")}</div></div>
       </div>
       ${pFlags.length ? `<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">${pFlags.map((fl) => `<span class="pill" style="border-color:rgba(56,189,248,.4);color:#7dd3fc;background:rgba(56,189,248,.1);">${escapeHtml(fl)}</span>`).join("")}</div>` : ""}
     </div>
@@ -1879,15 +1888,17 @@ body.dark .holmes-arch-badge,
 		}
 
 		const BENCHMARK_ROWS = [
-			{ split: "acad_dev1000 (stripped Q78)", ver: "v0 纯 Qwen4 基线", acc: "66.8%", fpr: "4.8%", auc: "0.7447", eer: "34.8%", t5: "38.4%", hi: false },
-			{ split: "acad_dev1000 (stripped Q78)", ver: "v25 Blind-Arbiter (U7: 0.9757 / A: 0.9585)", acc: "91.9%", fpr: "8.4%", auc: "0.9750", eer: "8.2%", t5: "87.4%", hi: false },
-			{ split: "acad_dev1000 (stripped Q78)", ver: "v28/v29 Multi-Scale Apex (v28 U7 0.9820 / v29 Acc 92.9% T@5 91.0%)", acc: "92.9%", fpr: "6.2%", auc: "0.9795", eer: "6.9%", t5: "91.0%", hi: true },
-			{ split: "acad_test400 密封盲测 (stripped)", ver: "v25/v30 Apex (v25: 0.9845 / v30: 0.9822 Acc 92.0% Spec 95%)", acc: "92.8%", fpr: "5.0%", auc: "0.9845", eer: "6.5%", t5: "90.5%", hi: true },
-			{ split: "acad_test400 密封盲测 (raw 原图)", ver: "v28 Multi-Scale Apex (Acc 93.0% / B 0.9894 / D 100%)", acc: "93.0%", fpr: "6.5%", auc: "0.9778", eer: "7.5%", t5: "90.0%", hi: true },
-			{ split: "对抗重压 JPEG Q55 (dev300)", ver: "v30/v26 Dual-Veto (v30 Acc 88.7% B 0.986 D 0.899 / v26 0.946)", acc: "88.7%", fpr: "7.3%", auc: "0.9460", eer: "12.0%", t5: "82.0%", hi: true },
-			{ split: "高斯模糊 σ=1.0+Q82 (dev300)", ver: "v27/v25 Blur-Shield (v27 T@5 79.3% D 0.917 / v25 0.944)", acc: "84.3%", fpr: "23.3%", auc: "0.9441", eer: "11.3%", t5: "79.3%", hi: true },
-			{ split: "社媒转码 WebP Q75 (dev300)", ver: "v31/v25 Dihedral VP8 (v31 A 0.924 T@5 76.2% / v25 0.919)", acc: "81.7%", fpr: "2.7%", auc: "0.9190", eer: "16.7%", t5: "69.3%", hi: true },
-			{ split: "降采样 0.6×+Q82 (dev300)", ver: "v27/v24 Odd-16 Comb (v27 EER 22.7% A 0.925 / v24 0.862)", acc: "80.0%", fpr: "10.7%", auc: "0.8615", eer: "22.7%", t5: "46.7%", hi: true },
+			{ split: "acad_test400 密封盲测 (stripped)", ver: "Holmes 221B 四轨正交 (B 0.9979 / C 0.9972 / D 1.0000!)", acc: "94.5%", fpr: "4.0%", auc: "0.9893", eer: "5.5%", t5: "94.5%", hi: true },
+			{ split: "acad_test400 密封盲测 (raw 原图)", ver: "Holmes 221B 四轨正交 (A 0.9751 / B 0.9990 / D 0.9919)", acc: "94.8%", fpr: "5.5%", auc: "0.9894", eer: "5.0%", t5: "95.0%", hi: true },
+			{ split: "acad_dev1000 主测 (stripped Q78)", ver: "Holmes 221B 四轨正交 (U7 未见集 0.9825 / Acc 94.4%)", acc: "94.6%", fpr: "4.4%", auc: "0.9859", eer: "4.6%", t5: "95.4%", hi: true },
+			{ split: "高斯模糊 σ=1.0+Q82 (dev300)", ver: "Holmes 221B 四轨正交 (四分层均 ≥ 0.978)", acc: "94.0%", fpr: "8.7%", auc: "0.9847", eer: "6.0%", t5: "90.7%", hi: true },
+			{ split: "对抗重压 JPEG Q55 (dev300)", ver: "Holmes 221B 四轨正交 (B=1.0000 / Prec 94.4%)", acc: "92.0%", fpr: "5.3%", auc: "0.9791", eer: "7.3%", t5: "87.3%", hi: true },
+			{ split: "社媒转码 WebP Q75 (dev300)", ver: "Holmes 221B 四轨正交 (Prec 97.5% / FPR 2.0%)", acc: "88.3%", fpr: "2.0%", auc: "0.9638", eer: "8.7%", t5: "85.3%", hi: true },
+			{ split: "降采样 0.6×+Q82 (dev300)", ver: "Holmes 221B 四轨正交 (A 153px 0.9870 / Prec 94.4%)", acc: "87.3%", fpr: "4.7%", auc: "0.9528", eer: "11.3%", t5: "82.7%", hi: true },
+			{ split: "对比 · acad_test400 (stripped)", ver: "Holmes-VisualProbe (仅开源纯 CPU ONNX 探针)", acc: "88.0%", fpr: "7.5%", auc: "0.9318", eer: "12.0%", t5: "77.0%", hi: false },
+			{ split: "对比 · acad_test400 (stripped)", ver: "Zero-Shot Qwen4-35B (同基座纯 MLLM)", acc: "69.8%", fpr: "1.5%", auc: "0.7889", eer: "32.0%", t5: "44.5%", hi: false },
+			{ split: "对比 · acad_test400 (stripped)", ver: "CommunityForensics-ViT (CVPR'25 公开榜首)", acc: "58.3%", fpr: "0.5%", auc: "0.7459", eer: "32.0%", t5: "36.5%", hi: false },
+			{ split: "对比 · acad_test400 (stripped)", ver: "Ateeqq-SigLIP (HF 高下载 AI 检测模型)", acc: "62.0%", fpr: "26.0%", auc: "0.6874", eer: "36.5%", t5: "18.5%", hi: false },
 		];
 
 		// ── Hero Meta + Curated One-Click Demo Case Gallery ──────────────────────────
@@ -1926,8 +1937,8 @@ body.dark .holmes-arch-badge,
 										children: [
 											jsx.jsxs("div", {
 												children: [
-													jsx.jsx("div", { style: { fontSize: 16, fontWeight: 800 }, children: "🔎 Holmes 221B · 纯学术零噪声基准与三轨正交物理引擎（1,400 张 · 30 类生成器）" }),
-													jsx.jsx("div", { style: { fontSize: 11.5, color: "var(--holmes-ink-muted)", marginTop: 3 }, children: "严格零私有重型鉴伪模型 · 仅用线上 Qwen4-35B-A3B-FP8 + ~120ms 纯 CPU 正交傅里叶/光学物理引擎" }),
+													jsx.jsx("div", { style: { fontSize: 16, fontWeight: 800 }, children: "🔎 Holmes 221B (v35) · 纯学术零噪声基准与四轨正交引擎（1,400 张 · 30 类生成器）" }),
+													jsx.jsx("div", { style: { fontSize: 11.5, color: "var(--holmes-ink-muted)", marginTop: 3 }, children: "严格零私有模型 · 线上 Qwen4-35B-A3B-FP8 + 纯 CPU 物理引擎 + 开源 Effort 双编码器 W8A32 ONNX" }),
 												],
 											}),
 											jsx.jsx("button", {
@@ -1956,7 +1967,7 @@ body.dark .holmes-arch-badge,
 												"aria-selected": benchTab === "arch",
 												className: `holmes-bench-tab${benchTab === "arch" ? " active" : ""}`,
 												onClick: () => setBenchTab("arch"),
-												children: "🧬 三轨正交架构与纯 CPU 物理公式",
+												children: "🧬 四轨正交架构、Effort 视觉探针与纯 CPU 物理公式",
 											}),
 										],
 									}),
@@ -1969,29 +1980,29 @@ body.dark .holmes-arch-badge,
 														jsx.jsxs("div", {
 															className: "holmes-bench-kpi",
 															children: [
-																jsx.jsx("div", { className: "holmes-bench-kpi-v", children: "0.9795" }),
-																jsx.jsx("div", { className: "holmes-bench-kpi-k", children: "千图主测 AUC（U7 0.9820 · Acc 92.9% · EER 6.9% · T@5 91.0%）" }),
+																jsx.jsx("div", { className: "holmes-bench-kpi-v", children: "0.9893" }),
+																jsx.jsx("div", { className: "holmes-bench-kpi-k", children: "密封盲测400张 AUC（原图 0.9894 · Acc 94.8% · D 局部改图 1.0000）" }),
 															],
 														}),
 														jsx.jsxs("div", {
 															className: "holmes-bench-kpi",
 															children: [
-																jsx.jsx("div", { className: "holmes-bench-kpi-v", children: "0.9845" }),
-																jsx.jsx("div", { className: "holmes-bench-kpi-k", children: "密封盲测400张 AUC（原图 Acc 93.0% · B 0.9894 · D 100%）" }),
+																jsx.jsx("div", { className: "holmes-bench-kpi-v", children: "0.9859" }),
+																jsx.jsx("div", { className: "holmes-bench-kpi-k", children: "千图主测 AUC（U7 0.9825 · Acc 94.6% · EER 4.6% · T@5 95.4%）" }),
 															],
 														}),
 														jsx.jsxs("div", {
 															className: "holmes-bench-kpi",
 															children: [
-																jsx.jsx("div", { className: "holmes-bench-kpi-v", children: "0.9460" }),
-																jsx.jsx("div", { className: "holmes-bench-kpi-k", children: "极端 JPEG Q55 AUC（v30 Acc 88.7% · B 0.986 FPR 0% · D 0.899）" }),
+																jsx.jsx("div", { className: "holmes-bench-kpi-v", children: "0.9847" }),
+																jsx.jsx("div", { className: "holmes-bench-kpi-k", children: "对抗退化全面突破（Blur 0.9847 · Q55 0.9791 · WebP 0.9638 · S06 0.9528）" }),
 															],
 														}),
 														jsx.jsxs("div", {
 															className: "holmes-bench-kpi",
 															children: [
-																jsx.jsx("div", { className: "holmes-bench-kpi-v", children: "7/7 视图" }),
-																jsx.jsx("div", { className: "holmes-bench-kpi-k", children: "v32 2D 二面体去对称 M-M_EE（穿透原图/JPEG/WebP VP8 全线零捷径）" }),
+																jsx.jsx("div", { className: "holmes-bench-kpi-v", children: "+0.243" }),
+																jsx.jsx("div", { className: "holmes-bench-kpi-k", children: "领先 CVPR'25 CommunityForensics-ViT 盲测 AUC (+24.3%)" }),
 															],
 														}),
 													],
@@ -2071,10 +2082,10 @@ body.dark .holmes-arch-badge,
 														jsx.jsxs("div", {
 															className: "holmes-arch-card",
 															children: [
-																jsx.jsx("span", { className: "holmes-arch-badge", children: "TRACK-3 · 无监督分域融合" }),
-																jsx.jsx("div", { className: "holmes-arch-title", children: "3 分辨率域 + 编码/模糊自适应护栏" }),
-																jsx.jsx("div", { className: "holmes-arch-desc", children: "全部稳健缩放参数均在 dev300 上零标签无监督拟合，按图像尺度与头部编码自动路由至对应物理通道，并在冲突时与 MLLM 置信度闭环对数几率融合。" }),
-																jsx.jsx("div", { className: "holmes-arch-formula", children: "logit_final = logit(p_vlm) + w_r · g_shield(z_phys)" }),
+																jsx.jsx("span", { className: "holmes-arch-badge", children: "TRACK-3 · 开源双编码器 Effort 纯 CPU ONNX" }),
+																jsx.jsx("div", { className: "holmes-arch-title", children: "ICML'25 Effort SVD-LoRA (CLIP-L/336 + DINOv2-L/392)" }),
+																jsx.jsx("div", { className: "holmes-arch-desc", children: "零数据泄漏 1.4 万张学术退化语料训练，冻结主奇异方向仅微调 r=32 正交残差子空间，无损 MatMulNBits W8A32 量化纯 CPU 推理并生成像素级神经异常热力图；与 Pass-1 并行执行零增量耗时。" }),
+																jsx.jsx("div", { className: "holmes-arch-formula", children: "z_4T = 0.78·z_3T + 0.22·clip(0.65·CLIP + 0.35·DINO − 0.617)" }),
 															],
 														}),
 													],
@@ -2556,8 +2567,12 @@ body.dark .holmes-arch-badge,
 			const meta = report.prefill?.metadata || {};
 			const cp = meta.compression_profile || {};
 			const optPhys = report.prefill?.optical_physics || {};
+			const vpPre = report.prefill?.visual_probe || {};
 			const vlmProbVal = report.vlm_fake_prob;
 			const physProbVal = report.physics_fake_prob ?? optPhys.physics_anomaly_prob ?? null;
+			const vpProbVal = report.visual_probe_prob ?? vpPre.probe_prob ?? null;
+			const vpPerModel = report.visual_probe_per_model ?? vpPre.per_model_prob ?? null;
+			const vpSubtypeCn = report.visual_probe_subtype_cn ?? vpPre.predicted_subtype_cn ?? "";
 			const optProbVal = report.optical_coupling_prob ?? optPhys.optical_coupling_prob ?? null;
 			const vaeProbVal = report.vae_rolloff_prob ?? optPhys.vae_rolloff_prob ?? null;
 			const plvProbVal = report.plv16_prob ?? optPhys.plv16_prob ?? null;
@@ -2671,15 +2686,15 @@ body.dark .holmes-arch-badge,
 								],
 							}),
 
-							// Row 1.5: 3-Track Orthogonal Forensic Telemetry (MLLM Parallel Dual-View + Pure-CPU Optical/VAE Physics + Bayesian Log-Odds)
-							(vlmProbVal != null || physProbVal != null) &&
+							// Row 1.5: 4-Track Orthogonal Forensic Telemetry (MLLM Parallel Dual-View + Pure-CPU Optical/VAE Physics + Dual-Encoder Effort Visual Probe + Bayesian Log-Odds)
+							(vlmProbVal != null || physProbVal != null || vpProbVal != null) &&
 								jsx.jsxs("div", {
 									className: "holmes-telem-box",
 									children: [
 										jsx.jsxs("div", {
 											style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap", fontSize: 11.5, color: "var(--holmes-ink-muted)" },
 											children: [
-												jsx.jsx("span", { style: { fontWeight: 700, color: "var(--holmes-cyan)", letterSpacing: "0.02em" }, children: "⚡ 三轨正交取证遥测（零私有重型模型 · 贝叶斯对数几率融合）" }),
+												jsx.jsx("span", { style: { fontWeight: 700, color: "var(--holmes-cyan)", letterSpacing: "0.02em" }, children: "⚡ 四轨正交取证遥测（零私有模型 · 纯 CPU 物理 + 开源 Effort 探针 + 贝叶斯融合）" }),
 												jsx.jsx("span", { style: { color: "var(--holmes-brass)", fontWeight: 600 }, children: regimeLabel }),
 											],
 										}),
@@ -2752,6 +2767,33 @@ body.dark .holmes-arch-badge,
 																}),
 														],
 													}),
+												vpProbVal != null &&
+													jsx.jsxs("div", {
+														className: "holmes-telem-cell",
+														children: [
+															jsx.jsxs("div", {
+																style: { display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--holmes-ink-muted)", marginBottom: 4 },
+																children: [
+																	jsx.jsx("span", { children: "Track-3 Effort 纯 CPU 视觉探针" }),
+																	jsx.jsx("strong", { style: { color: "#a78bfa" }, children: `${vpProbVal}%` }),
+																],
+															}),
+															jsx.jsx("div", {
+																style: { height: 5, borderRadius: 99, background: "rgba(128,128,128,0.18)", overflow: "hidden" },
+																children: jsx.jsx("div", {
+																	style: {
+																		width: `${Math.max(2, Math.min(100, Number(vpProbVal)))}%`,
+																		height: "100%",
+																		background: Number(vpProbVal) >= 50 ? "#a78bfa" : "#34d399",
+																	},
+																}),
+															}),
+															jsx.jsx("div", {
+																style: { fontSize: 10.5, color: "var(--holmes-ink-muted)", marginTop: 4 },
+																children: `${vpPerModel && typeof vpPerModel === "object" ? Object.entries(vpPerModel).map(([k, v]) => `${k} ${v}%`).join(" · ") : "CLIP-L/336 + DINOv2-L/392"}${vpSubtypeCn ? ` · ${vpSubtypeCn}` : ""}`,
+															}),
+														],
+													}),
 												jsx.jsxs("div", {
 													className: "holmes-telem-cell",
 													style: { borderColor: "var(--holmes-border-strong)" },
@@ -2759,7 +2801,7 @@ body.dark .holmes-arch-badge,
 														jsx.jsxs("div", {
 															style: { display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--holmes-brass)", marginBottom: 4 },
 															children: [
-																jsx.jsx("span", { children: "Track-3 贝叶斯正交融合" }),
+																jsx.jsx("span", { children: "Track-4 贝叶斯正交融合" }),
 																jsx.jsx("strong", { style: { color: vm.color }, children: `${report.fake_prob}%` }),
 															],
 														}),

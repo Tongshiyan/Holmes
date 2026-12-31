@@ -81,9 +81,17 @@ export LLM_MODEL="${LLM_MODEL:-${HOLMES_MODEL:-${AIGC_MODEL:-Qwen/Qwen3-VL}}}"
 export HOLMES_MODEL="${HOLMES_MODEL:-${LLM_MODEL}}"
 export AIGC_MODEL="${AIGC_MODEL:-${LLM_MODEL}}"
 export DSH_TELEMETRY_DISABLED=1
+export HOLMES_PROBE_THREADS="${HOLMES_PROBE_THREADS:-2}"
+export HOLMES_PROBE_PORT="${HOLMES_PROBE_PORT:-18081}"
+export HOLMES_PROBE_SERVER_URL="${HOLMES_PROBE_SERVER_URL:-http://127.0.0.1:${HOLMES_PROBE_PORT}/infer}"
 
 if [ "${HOLMES_UNSET_PROXY:-0}" = "1" ]; then
   unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY || true
+fi
+
+# Preload Track-3/4 Dual-Encoder Effort W8A32 ONNX probe daemon once (if built in engine/assets/)
+if [ -z "${HOLMES_PROBE_SERVER_DISABLE:-}" ] && [ -f "${HOLMES_ENGINE_DIR}/probe_server.py" ] && [ -f "${HOLMES_ENGINE_DIR}/assets/holmes_probe_clip_l336_336_w8a32.onnx" ]; then
+  "${AIGC_PY}" -u "${HOLMES_ENGINE_DIR}/probe_server.py" &
 fi
 
 # Seed editable model providers & official DSH bundles

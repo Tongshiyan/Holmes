@@ -1,6 +1,7 @@
 # Production container image for Holmes（福尔摩斯 221B）— AI Image & Deepfake Forensics Agent + Standalone Web Platform
-# Engine: v33 (7-View Multi-Scale 2D Dihedral M-M_EE Odd-8 + PLV-16 + YuNet Face X-Ray + Parallel 2-View MLLM)
-# Uses standard public registries only (Docker Hub python:3.11-slim, nodejs.org, npmjs.org, PyPI).
+# Engine: v35 (4-Track Orthogonal: Parallel 2-View MLLM + Pure-CPU 2D Dihedral/PLV-16/YuNet Physics
+#              + Dual-Encoder ICML'25 Effort SVD-LoRA CLIP-L/336 & DINOv2-L/392 W8A32 Pure-CPU ONNX + Turn-0 Provenance)
+# Uses standard public registries only (Docker Hub python:3.11-slim, nodejs.org, npmjs.org, PyPI, Hugging Face Hub).
 
 ARG PYTHON_IMAGE=python:3.11-slim
 ARG NODE_VERSION=24.18.0
@@ -8,6 +9,24 @@ ARG NODE_SHA256=55aa7153f9d88f28d765fcdad5ae6945b5c0f98a36881703817e4c450fa76742
 ARG NPM_REGISTRY=https://registry.npmjs.org
 ARG PIP_INDEX_URL=https://pypi.org/simple
 
+# ── Stage 1: Reconstruct & export lossless W8A32 pure-CPU ONNX probes from compact 39MB Effort adapters ──
+FROM ${PYTHON_IMAGE} AS probe-builder
+ARG PIP_INDEX_URL
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HF_HOME=/tmp/hf_cache
+RUN pip install --no-cache-dir \
+        -i "${PIP_INDEX_URL}" \
+        torch timm onnx "onnxruntime>=1.20.0" onnxscript safetensors
+COPY weights/ /tmp/weights/
+COPY scripts/build_onnx_probe.py /tmp/build_onnx_probe.py
+RUN set -eux; \
+    mkdir -p /tmp/onnx_out; \
+    python3 -u /tmp/build_onnx_probe.py --weights-dir /tmp/weights --out-dir /tmp/onnx_out; \
+    ls -lh /tmp/onnx_out/*.onnx; \
+    rm -rf /tmp/hf_cache /tmp/weights
+
+# ── Stage 2: Slim Production Pure-CPU Runtime (ZERO PyTorch / ZERO GPU libs) ──
 FROM ${PYTHON_IMAGE} AS final
 ARG NODE_VERSION
 ARG NODE_SHA256
@@ -73,9 +92,10 @@ RUN python3 -m venv /opt/review-py \
          "opencv-python-headless>=4.8" \
     && rm -f /tmp/requirements.txt
 
-# Copy Holmes v33 pure-CPU forensics engine and standalone Baker Street 221B web platform
+# Copy Holmes v35 pure-CPU forensics engine, built W8A32 ONNX probes, and standalone Baker Street 221B web platform
 WORKDIR /opt/holmes
 COPY engine/ /opt/holmes-engine/
+COPY --from=probe-builder /tmp/onnx_out/*.onnx /opt/holmes-engine/assets/
 COPY platform/ /opt/holmes/
 
 # Create dedicated non-root user and run strict offline build-time smoke checks
@@ -93,14 +113,16 @@ RUN set -eux; \
     /opt/node/bin/node --check /opt/holmes/seed_models.mjs; \
     /opt/node/bin/node --check /opt/holmes/brand-holmes/lib/client.js; \
     /opt/node/bin/node --check /opt/holmes/brand-holmes/lib/tool-holmes.js; \
-    /opt/review-py/bin/python -m py_compile /opt/holmes-engine/forensic_tools.py /opt/holmes-engine/run_case.py /opt/holmes-engine/eval_runner.py /opt/holmes-engine/gather.py; \
+    /opt/review-py/bin/python -m py_compile /opt/holmes-engine/forensic_tools.py /opt/holmes-engine/run_case.py /opt/holmes-engine/visual_probe.py /opt/holmes-engine/probe_server.py /opt/holmes-engine/eval_runner.py /opt/holmes-engine/gather.py; \
     test -f /opt/holmes-engine/assets/face_detection_yunet_2023mar.onnx; \
+    test -f /opt/holmes-engine/assets/holmes_probe_clip_l336_336_w8a32.onnx; \
+    test -f /opt/holmes-engine/assets/holmes_probe_dinov2_l392_392_w8a32.onnx; \
     test -f /opt/holmes/demos/manifest.json; \
     mkdir -p /tmp/holmes-smoke && chown 10001:10001 /tmp/holmes-smoke; \
     su -s /bin/sh holmes -c '\
       HOME=/tmp/holmes-smoke DSH_HOME=/tmp/holmes-smoke/dsh REVIEW_DSH_RT=/opt/review-dsh-runtime \
       /opt/node/bin/node /opt/holmes/seed_models.mjs && \
-      /opt/review-py/bin/python -B -c "import json, sys; sys.path.insert(0, \"/opt/holmes-engine\"); import forensic_tools as ft, run_case as rc; from rapidocr_onnxruntime import RapidOCR; RapidOCR(); p1=json.loads(ft.analyze_optical_physics(\"/opt/holmes/demos/case_01_df40_faceswap.jpg\")[\"text\"]); p4=json.loads(ft.analyze_optical_physics(\"/opt/holmes/demos/case_04_flux2_local_edit.jpg\")[\"text\"]); assert \"kv_dihedral_odd8\" in p4[\"metrics\"]; print(\"Holmes v33 build smoke OK:\", p1[\"regime\"], p1[\"physics_anomaly_prob\"], p4[\"regime\"], p4[\"vae_rolloff_prob\"])" \
+      /opt/review-py/bin/python -B -c "import json, sys; sys.path.insert(0, \"/opt/holmes-engine\"); import forensic_tools as ft, run_case as rc, visual_probe as vp; from rapidocr_onnxruntime import RapidOCR; RapidOCR(); p1=json.loads(ft.analyze_optical_physics(\"/opt/holmes/demos/case_01_df40_faceswap.jpg\")[\"text\"]); p4=json.loads(ft.analyze_optical_physics(\"/opt/holmes/demos/case_04_flux2_local_edit.jpg\")[\"text\"]); assert \"kv_dihedral_odd8\" in p4[\"metrics\"]; v1=vp.analyze_visual_probe(\"/opt/holmes/demos/case_01_df40_faceswap.jpg\", heatmap_out=\"/tmp/holmes-smoke/hm.jpg\", use_daemon=False); assert v1[\"available\"] and v1[\"probe_prob\"] > 50 and v1[\"heatmap_path\"]; print(\"Holmes v35 build smoke OK:\", p1[\"regime\"], p1[\"physics_anomaly_prob\"], \"probe:\", v1[\"probe_prob\"], v1[\"per_model_prob\"])" \
     '; \
     rm -rf /tmp/holmes-smoke
 

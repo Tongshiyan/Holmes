@@ -1,9 +1,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&color=0:0d111a,50:1c2541,100:c6841c&height=175&section=header&text=HOLMES%20221B&fontSize=50&fontColor=f5d084&fontAlignY=40&desc=%E9%9B%B6%E7%A7%81%E6%9C%89%E9%BB%91%E7%9B%92%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%8F%AF%E8%A7%A3%E9%87%8A%20AI%20%E5%9B%BE%E5%83%8F%E4%B8%8E%20Deepfake%20%E9%89%B4%E7%9C%9F%E5%B7%A5%E4%BD%9C%E5%8F%B0&descSize=15&descColor=e2e8f0&descAlignY=66" />
-  <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=waving&color=0:182032,55:2c3b5e,100:d59b2d&height=175&section=header&text=HOLMES%20221B&fontSize=50&fontColor=fff6dc&fontAlignY=40&desc=%E9%9B%B6%E7%A7%81%E6%9C%89%E9%BB%91%E7%9B%92%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%8F%AF%E8%A7%A3%E9%87%8A%20AI%20%E5%9B%BE%E5%83%8F%E4%B8%8E%20Deepfake%20%E9%89%B4%E7%9C%9F%E5%B7%A5%E4%BD%9C%E5%8F%B0&descSize=15&descColor=f1f5f9&descAlignY=66" />
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d111a,50:1c2541,100:c6841c&height=175&section=header&text=HOLMES%20221B&fontSize=50&fontColor=f5d084&fontAlignY=40&desc=%E9%9B%B6%E7%A7%81%E6%9C%89%E9%BB%91%E7%9B%92%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%8F%AF%E8%A7%A3%E9%87%8A%20AI%20%E5%9B%BE%E5%83%8F%E4%B8%8E%20Deepfake%20%E9%89%B4%E7%9C%9F%E5%B7%A5%E4%BD%9C%E5%8F%B0&descSize=15&descColor=e2e8f0&descAlignY=66" width="100%" alt="Holmes 221B" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&color=0:0d111a,50:1c2541,100:c6841c&height=175&section=header&text=HOLMES%20221B&fontSize=50&fontColor=f5d084&fontAlignY=40&desc=%E5%9B%9B%E8%BD%A8%E6%AD%A3%E4%BA%A4%E5%8F%AF%E8%A7%A3%E9%87%8A%20AI%20%E5%9B%BE%E5%83%8F%E4%B8%8E%20Deepfake%20%E9%89%B4%E7%9C%9F%E5%B7%A5%E4%BD%9C%E5%8F%B0&descSize=15&descColor=e2e8f0&descAlignY=66" />
+  <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=waving&color=0:182032,55:2c3b5e,100:d59b2d&height=175&section=header&text=HOLMES%20221B&fontSize=50&fontColor=fff6dc&fontAlignY=40&desc=%E5%9B%9B%E8%BD%A8%E6%AD%A3%E4%BA%A4%E5%8F%AF%E8%A7%A3%E9%87%8A%20AI%20%E5%9B%BE%E5%83%8F%E4%B8%8E%20Deepfake%20%E9%89%B4%E7%9C%9F%E5%B7%A5%E4%BD%9C%E5%8F%B0&descSize=15&descColor=f1f5f9&descAlignY=66" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d111a,50:1c2541,100:c6841c&height=175&section=header&text=HOLMES%20221B&fontSize=50&fontColor=f5d084&fontAlignY=40&desc=%E5%9B%9B%E8%BD%A8%E6%AD%A3%E4%BA%A4%E5%8F%AF%E8%A7%A3%E9%87%8A%20AI%20%E5%9B%BE%E5%83%8F%E4%B8%8E%20Deepfake%20%E9%89%B4%E7%9C%9F%E5%B7%A5%E4%BD%9C%E5%8F%B0&descSize=15&descColor=e2e8f0&descAlignY=66" width="100%" alt="Holmes 221B" />
 </picture>
 
 <p>
@@ -14,18 +14,18 @@
   <a href="#研究动机">研究动机</a> &nbsp;·&nbsp;
   <a href="#核心亮点">核心亮点</a> &nbsp;·&nbsp;
   <a href="#系统架构">系统架构</a> &nbsp;·&nbsp;
-  <a href="#评测结果">评测结果</a> &nbsp;·&nbsp;
+  <a href="#评测与横评结果">评测与横评结果</a> &nbsp;·&nbsp;
   <a href="#快速启动">快速启动</a> &nbsp;·&nbsp;
   <a href="#贡献者">贡献者</a>
 </p>
 
 <p>
   <img src="https://img.shields.io/badge/Hackbridge%20%C3%97%20neXus-2027-c6841c?style=flat-square" alt="Hackbridge x neXus 2027" />
-  <img src="https://img.shields.io/badge/%E5%AF%86%E5%B0%81%E7%9B%B2%E6%B5%8B%20AUC-0.9845-10b981?style=flat-square" alt="密封盲测 AUC 0.9845" />
-  <img src="https://img.shields.io/badge/%E7%BA%AF%20CPU%20%E7%89%A9%E7%90%86-~120ms-0ea5e9?style=flat-square" alt="纯 CPU 物理 120ms" />
-  <img src="https://img.shields.io/badge/%E7%A7%81%E6%9C%89%E9%BB%91%E7%9B%92%E6%A3%80%E6%B5%8B%E5%99%A8-0-f43f5e?style=flat-square" alt="零私有黑盒检测器" />
+  <img src="https://img.shields.io/badge/%E5%AF%86%E5%B0%81%E7%9B%B2%E6%B5%8B%20AUC-0.9894-10b981?style=flat-square" alt="密封盲测 AUC 0.9894" />
+  <img src="https://img.shields.io/badge/%E5%B1%80%E9%83%A8%E6%94%B9%E5%9B%BE%20AUC-1.0000-a78bfa?style=flat-square" alt="局部改图 AUC 1.0000" />
+  <img src="https://img.shields.io/badge/%E7%BA%AF%20CPU%20%E8%BF%90%E8%A1%8C%E6%97%B6-%E9%9B%B6%20GPU-0ea5e9?style=flat-square" alt="纯 CPU 运行时" />
+  <img src="https://img.shields.io/badge/%E7%A7%81%E6%9C%89%E6%A3%80%E6%B5%8B%E6%A8%A1%E5%9E%8B-0-f43f5e?style=flat-square" alt="零私有检测模型" />
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square" alt="Python 3.11+" />
-  <img src="https://img.shields.io/badge/Node-24.18-339933?style=flat-square" alt="Node 24" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-64748b?style=flat-square" alt="MIT License" /></a>
 </p>
 
@@ -42,32 +42,32 @@
     <td align="center"><img src="platform/brand-holmes/lib/assets/holmes-uncertain.png" width="108" alt="慎判" /><br/><sub><b>UNCERTAIN</b></sub></td>
   </tr>
 </table>
-<sub>独立贝克街 221B Web 工作台内置 6 态实时联动二次元福尔摩斯桌宠，随视觉推理、像素取证与裁决结果实时切换神态。</sub>
+<sub>独立贝克街 221B Web 工作台内置 6 态实时联动福尔摩斯二次元桌宠，随视觉推理、像素取证与裁决结果实时切换神态。</sub>
 </div>
 
 ---
 
 ## 研究动机
 
-真实传播环境下的 AI 图像与 Deepfake 鉴真面临两类互补瓶颈：
+真实传播场景下的 AI 图像与 Deepfake 鉴真存在三类互补痛点：
 
-- **通用多模态大模型（VLM）看不见亚像素信号。** VLM 擅长语义理解与逻辑推理，但面对低清视频换脸、人脸重演与高拟真局部 AI 编辑时存在明显盲区——在剥离元数据并经 JPEG Q78 二压后，纯 VLM 基线 `ROC-AUC` 仅为 **`0.7447`**（DF40 人脸重演召回率低至 **`0%`**）。
-- **有监督黑盒鉴伪模型容易过拟合且缺乏解释性。** 针对特定生成器训练的检测器往往依赖数据集捷径，只给出黑盒概率，一旦经过社媒清元数据、JPEG 重压（`Q55`）、WebP 转码（`VP8`）、高斯模糊或降采样便大幅掉点。
+- **通用多模态大模型（VLM）存在亚像素与低清盲区。** VLM 擅长语义与常识推理，但对 256px 视频换脸、说话头重演和高拟真局部 AI 编辑力不从心——元数据剥离后，纯 VLM 基线 `ROC-AUC` 仅 **`0.7447`–`0.7889`**。
+- **公开监督检测器面对社媒退化严重掉点。** 即使在数百万张图像上训练的开源检测器也极易受域偏移与二次编码冲击：在我们的 4 分层密封盲测集上，`CommunityForensics-ViT`（CVPR'25）从原图 `0.8043` 跌至去元数据 **`0.7459`**，在 `0.6×` 降采样下进一步跌至 **`0.6660`**，多款高下载开源模型仅在 `0.52`–`0.69` 区间。
+- **黑盒分数缺乏可解释取证链。** 单一置信度无法区分真实棚拍人像与细微局部 P 图，难以满足严肃核验需求。
 
-**核心思路：** 与其再训练一个脆弱的黑盒检测网络，不如将任意通用 OpenAI-Compatible VLM 与 **~120ms 纯 CPU 无训练、编解码正交的古典光学 / 傅里叶复相位 / 几何物理引擎**结合——在视觉推理阶段保持严格正交以杜绝数值锚定偏见，随后通过贝叶斯对数几率 MAP 完成无偏融合。
+**核心思路：** Holmes 将**四条严格正交的证据轨道**解耦执行（视觉推理阶段绝不向 Prompt 注入物理/探针数值，彻底杜绝锚定偏见）：把任意 OpenAI-Compatible 通用 VLM、~120ms 纯 CPU 编解码正交物理引擎，以及基于 **ICML'25 Effort SVD-LoRA** 训练并无损导出为纯 CPU `W8A32` ONNX 的开源双编码器视觉探针，在后置通过贝叶斯对数几率 MAP 无偏融合。
 
 ---
 
 ## 核心亮点
 
-- **零私有/微调鉴伪模型：** 仅使用通用 OpenAI-Compatible VLM + 纯 CPU NumPy / OpenCV / RapidOCR 与 228 KB OpenCV YuNet；物理引擎全部归一化常数严格无监督冻结（零标签）。
-- **编解码正交纯 CPU 物理引擎（`v33`，~120ms/图）：**
-  - **7 视图 2D 二面体去对称奇 8 模态（`M − M_EE`）**：在代数上同步湮灭 JPEG `8×8` DCT-II 与 WebP VP8 `4×4` 环路去块的周期干扰，穿透社媒转码捕获 DiT/VAE 上采样残差。
-  - **Rayleigh 精确 `PLV-16` 与 `H4` 跨尺度梳状峰**：度量与 JPEG `8×8` 及 Bayer `4×4` 严格正交的 `16×16` 奇数谐波复相位锁定，并结合 `(f16, 3f16)` 奇次子谐波峰抵御未知比例降采样。
-  - **尺度-2 Bayer 绿超额、双通道光学无罪否决与 YuNet Face X-Ray**：有效区分真实相机拜耳光学特征与合成纹理，并零训练暴露低清换脸的椭圆融合接缝。
-- **1,400 张零噪声学术基准实证（零过拟合）：** 1:1 分辨率对齐覆盖 30 类生成器（`DF40`、`DeepFakeFace`、`OpenFake` 2025–2026 文生图与 `FLUX.2`/`Qwen-Image-Edit` 局部编辑），在 400 张密封盲测集取得 **`0.9845` ROC-AUC**，严格未见 700 张达 **`0.9820` ROC-AUC**（相对纯 VLM 基线 **`+0.2348`**）。
-- **可解释取证证据链与鉴定书导出：** 流式输出双眼/接缝/文字 1:1 高清切片（`ForensicZoom` / `TextPecker`）、原图 `[x1, y1, x2, y2]` 定位框、分轨遥测与控辩依据，支持一键导出可打印 HTML/PDF《福尔摩斯鉴真鉴定书》。
-- **贝克街 221B 独立 Web 工作台：** 基于 `@deepseek-ai/dsh@0.2.2-alpha.3` 原生构建，提供黑曜金暗黑 / 羊皮纸浅色双主题、6 态桌宠、右侧「案件卷宗」及 6 个一键试测零元数据案例。
+- **四轨正交鉴真架构（零私有模型、运行时零 GPU）：**
+  - **Track-1 · 并行双视角 MLLM 视觉取证：** 并行执行全图直觉与 1:1 自然色局部聚焦（`ForensicZoom` / `2×` Lanczos / 焦内细节），仅在双视角分歧时触发零工具对称盲审仲裁（`0.85·中位数 + 0.15·均值`），对低/中清边界人脸施加信任域有界深审（`|Δz| ≤ 0.80`）。
+  - **Track-2 · ~120ms 无训练纯 CPU 物理引擎：** 融合 **7 视图 2D 二面体去对称奇 8 模态（`M − M_EE`）**（代数上同步湮灭 JPEG `8×8` DCT-II 与 WebP VP8 `4×4` 环路去块干扰）、**Rayleigh 精确 `PLV-16`**、跨尺度 **`H4` 奇次子谐波梳状峰**、多尺度 Bayer CFA 绿超额与 228 KB **YuNet Face X-Ray** 换脸接缝探测。
+  - **Track-3 · 开源双编码器 Effort SVD-LoRA 纯 CPU 探针（`Holmes-VisualProbe`）：** 冻结 `CLIP-ViT-L/14@336` 与 `DINOv2-ViT-L/14@392` 的主奇异方向，仅在正交残差子空间（`r=32`）上基于零泄漏学术语料与在线多退化管道（`RAW`/`JPEG Q45–92`/`WebP`/`Blur`/`Scale`）微调；经无损 **`MatMulNBits W8A32`** 导出纯 CPU ONNX（与 FP32 相关性 `r ≥ 0.9996`），与 Track-1 并行线程执行实现 **0.0s 额外端到端耗时**，同步输出 **像素对齐 Inferno 神经异常热力图** 与峰值定位框；仓库 `weights/` 直接随附仅 **`39 MB`** 的 FP16 轻量适配器。
+  - **Track-4 · 贝叶斯对数几率 MAP 融合：** 零数据泄漏标定融合，内置重压 `Q≤64`、WebP VP8、高斯模糊与降采样四重自适应护栏。
+- **领先开源榜首 +24%–30% AUC：** 400 张密封盲测集达到 **`0.9893` / `0.9894` ROC-AUC**（`Acc 94.5%` / `94.8%`，`EER 5.0%`–`5.5%`，**局部 AI 编辑 `1.0000` 完美 AUC**），在重压 `JPEG Q55`、`WebP Q75`、`Blur σ=1.0` 与 `0.6×` 降采样四种未知对抗退化下全面保持 **`0.9528`–`0.9847` ROC-AUC**。
+- **贝克街 221B 独立 Web 工作台：** 基于 `@deepseek-ai/dsh@0.2.2-alpha.3` 原生打造，支持黑曜金/羊皮纸双主题、6 态福尔摩斯桌宠、**原图 vs 神经异常热力图 / 1:1 切片对比滑块灯箱**、右侧卷宗看板、6 个一键试测零元数据案例与可打印 HTML/PDF《鉴真鉴定书》导出。
 
 ---
 
@@ -75,65 +75,73 @@
 
 ```mermaid
 flowchart LR
-    IMG(["待测图像<br/>原图 / 去元数据 / Q55 / WebP / 模糊 / 0.6x"]) --> R{"分辨率与编码路由<br/>Turn-0 溯源 + Q_est"}
+    IMG(["待测图像<br/>原图 / 去元数据 / Q55 / WebP / 模糊 / 0.6x"]) --> T0["Turn-0 隐式溯源 + Q_est + OCR<br/>(C2PA / 国标 GB 45438-2025 / 水印)"]
 
-    subgraph T1 ["Track-1: 并行双视角 MLLM 视觉取证"]
+    subgraph T1 ["Track-1: 并行双视角 MLLM 视觉推理"]
         P1["Pass-1A 全局初勘 || Pass-1B 1:1 细节聚焦<br/>(2x Lanczos / ForensicZoom / 焦内切片)"]
-        P2["Pass-2 零工具盲审仲裁<br/>(0.85*中位数 + 0.15*均值)"]
-        P3["Pass-3 边界人脸有界深审<br/>(在 [40, 60] 施加 |Delta z| <= 0.80)"]
-        P1 --> P2 --> P3
+        P2["Pass-2 零工具盲审仲裁 + Pass-3 边界深审"]
+        P1 --> P2
     end
 
-    subgraph T2 ["Track-2: ~120ms 纯 CPU 无训练物理引擎"]
-        L["低清 <= 280px: YuNet Face X-Ray + nyq_md + 双无罪否决"]
-        M["中清 <= 550px: Core-4 + 面背拉普拉斯差 + y_minus_cd_l1 + es_d21"]
-        H["高清 > 550px: Bayer CFA + 2D二面体 M-M_EE + PLV-16 + H4 梳状峰"]
+    subgraph T2 ["Track-2: ~120ms 纯 CPU 物理取证"]
+        PH["2D 二面体 M-M_EE 奇8模态 + PLV-16 + H4 梳状峰<br/>Bayer CFA 否决 + YuNet Face X-Ray + nyq_md"]
     end
 
-    subgraph T3 ["Track-3: 贝叶斯 MAP 融合与四重护栏"]
-        MAP["四假设对数几率 MAP<br/>max(H1, H2, H3) + Tail(H4) + Bayer 否决"]
-        G["四重护栏: Q<=64 | WebP VP8 | 模糊 es_d21 | 缩放 <180px"]
-        MAP --> G
+    subgraph T3 ["Track-3: Effort W8A32 纯 CPU ONNX (并行)"]
+        VP["0.65 CLIP-L/336 + 0.35 DINOv2-L/392<br/>Effort SVD-LoRA -> 概率 + 伪造子类 + 热力图"]
     end
 
-    R --> P1
-    R --> L
-    R --> M
-    R --> H
-    P3 --> MAP
-    L --> MAP
-    M --> MAP
-    H --> MAP
-    G --> OUT(["四分类裁决 + 三轨遥测 + 1:1 证物切片 + 鉴定书"])
+    subgraph T4 ["Track-4: 正交贝叶斯 MAP 融合"]
+        MAP["四假设对数几率 MAP + 抗退化护栏<br/>z_final = 0.78 * z_3track + 0.22 * z_probe"]
+    end
+
+    T0 --> P1
+    T0 --> PH
+    T0 --> VP
+    P2 --> MAP
+    PH --> MAP
+    VP --> MAP
+    MAP --> OUT(["四分类裁决 + 四轨遥测 + 神经热力图 + 1:1 证物 + 鉴定书"])
 ```
-
-1. **Track-1（视觉推理）：** 并行执行全图直觉与 1:1 自然色细节聚焦，不向提示词注入原始物理数值（消除锚定偏见）；仅在双视角分歧时触发零工具对称盲审仲裁（`Pass-2`），并对低/中清争议人脸施加信任域有界深审（`Pass-3`）。
-2. **Track-2（纯 CPU 物理）：** 按分辨率与编码头自动路由至经域捷径校验的古典光学与频谱相位通道（~120ms/图，无需 GPU）。
-3. **Track-3（正交融合）：** 以四假设贝叶斯对数几率 MAP 融合双轨证据，并自动适配极端重压、WebP VP8 去块、高斯模糊与降采样退化。
 
 ---
 
-## 评测结果
+## 评测与横评结果
 
-端到端覆盖四大伪造分层（30 类生成器/数据源），所有 `stripped` 视图均做全元数据剥离 + 最大边 `1440px` + JPEG `Q78` 重压。完整 `v0 → v33` 消融演进、分分层明细及已证伪特征记录见 **[docs/BENCHMARKS.md](docs/BENCHMARKS.md)**。
+端到端评测基于 1,400 张 1:1 分辨率对齐的 4 分层学术基准，覆盖 **30 类主流生成器与真实数据源**（`DF40`、`DeepFakeFace`、`OpenFake` 2025–2026 前沿文生图与 `FLUX.2`/`Qwen-Image-Edit` 指令局部改图）。所有 `stripped` 视图均做全元数据剥离 + 最大边 `1440px` + JPEG `Q78` 重压；`acad_test400` 全程严格 **一次通过密封盲测**（零重叠、零调参）。完整分层明细见 **[docs/BENCHMARKS.md](docs/BENCHMARKS.md)**。
 
-| 评测集与视角 | 版本 | Acc@50 | Precision | FPR | **ROC-AUC** | **EER** | **TPR@FPR5%** | 关键亮点 |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| `acad_dev1000` (`stripped` Q78) | `v0` 纯 VLM 基线 | 66.8% | 88.9% | 4.8% | `0.7447` | 34.8% | 38.4% | A 层 `0.513` · D 层 `0.587` |
-| `acad_dev1000` (`stripped` Q78) | **`v28` Multi-Scale Apex** | **92.5%** | **93.6%** | **6.2%** | **`0.9795`** | **7.6%** | **90.2%** | 严格未见 700 张 **`0.9820`** (`+0.2348`) |
-| `acad_test400` 密封盲测 (`stripped`) | **`v25 / v30` Apex** | **92.8%** | **94.8%** | **5.0%** | **`0.9845`** | **6.5%** | **90.5%** | `B = 0.9954`；Wiki 与 CelebDF **`0%` 误杀** |
-| `acad_test400` 密封盲测 (`raw` 原图) | **`v28` Multi-Scale Apex** | **93.0%** | **93.4%** | **6.5%** | **`0.9778`** | **7.5%** | **90.0%** | `B = 0.9894`；局部编辑 `D` **`100%` 召回** |
-| 压测：极端重压 `JPEG Q55` (`dev300`) | `v26 / v30` Dual-Veto | **88.7%** | 92.0% | 7.3% | **`0.9460`** | 12.0% | **82.0%** | `B = 0.9858` (`0%` 误杀)，`D = 0.8989` |
-| 压测：社媒转码 `WebP Q75` (`dev300`) | `v25 / v31` Dihedral VP8 | **81.7%** | **96.0%** | **2.7%** | **`0.9190`** | 16.7% | **69.3%** | `v31` 2D 二面体推升 `A = 0.9240` |
-| 压测：`Blur σ=1.0` / `Scale 0.6×` | `v25 / v27` 抗退化护栏 | 84.3% / 80.0% | 79.9% / 86.9% | 23.3% / 10.7% | **`0.9441` / `0.8615`** | 11.3% / 22.7% | 79.3% / 46.7% | 模糊 `B: 0.709→0.937`；缩放 `A: 0.925` |
+### 1. 与知名开源 AIGC / Deepfake 检测模型横评（无阈值依赖 `ROC-AUC` ↑）
 
-<sub>仓库默认版本为 <code>v33</code>（<code>v28/v30</code> 洁净底座 + <code>v32</code> 7 视图 2D 二面体 <code>M − M_EE</code> + <code>v33</code> 压缩低清剪枝）。</sub>
+| 模型 / 系统 | 架构 / 开源来源 | 密封盲测 `test400` (`str`) | 密封盲测 `test400` (`raw`) | 主测 `dev1000` (`str`) | 压测 `JPEG Q55` | 压测 `WebP Q75` | 压测 `Blur σ=1.0` | 压测 `Scale 0.6×` |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `dima806-Deepfake-ViT` | ViT-B/16 (`dima806/deepfake_vs_real...`) | 0.4587 | 0.4638 | 0.4188 | 0.4042 | 0.4060 | 0.4196 | 0.4214 |
+| `Organika-SDXL-Swin` | Swin-Base (`Organika/sdxl-detector`) | 0.5285 | 0.5945 | 0.5183 | 0.4974 | 0.5426 | 0.5262 | 0.5469 |
+| `umm-maybe-AI` | Swin-Base (`umm-maybe/AI-image-detector`) | 0.5832 | 0.5618 | 0.6040 | 0.5750 | 0.5739 | 0.5608 | 0.5651 |
+| `DeepFake-Det-v2-ViT` | ViT-B/16 (`prithivMLmods/Deep-Fake-Det-v2`) | 0.6148 | 0.6136 | 0.6299 | 0.6514 | 0.6291 | 0.6407 | 0.6271 |
+| `Ateeqq-SigLIP` | SigLIP (`Ateeqq/ai-vs-human-image-detector`) | 0.6874 | 0.6865 | 0.6802 | 0.6885 | 0.6978 | 0.6894 | 0.6922 |
+| `CommunityForensics-ViT` | ViT-S/16 (CVPR'25, 270 万图, `buildborderless`) | 0.7459 | 0.8043 | 0.7278 | 0.6789 | 0.6755 | 0.7183 | 0.6660 |
+| `Zero-Shot Qwen4-35B` | 同基座纯 MLLM（无 Holmes 取证轨） | 0.7889 | — | 0.7447 | — | — | — | — |
+| **`Holmes-VisualProbe`（独立探针）** | **Effort `CLIP-L/336 + DINOv2-L/392` 纯 CPU ONNX** | **0.9318** | **0.9334** | **0.9401** | **0.9561** | **0.9404** | **0.9551** | **0.9446** |
+| **`Holmes 221B`（完整四轨正交）** | **MLLM + 纯 CPU 物理 + Effort ONNX** | **`0.9893`** | **`0.9894`** | **`0.9859`** | **`0.9791`** | **`0.9638`** | **`0.9847`** | **`0.9528`** |
+
+### 2. Holmes 221B 全 7 视角详细指标
+
+| 评测集与对抗攻击视角 | 样本数 | Acc@50 | Precision | FPR | F1 | **ROC-AUC** | **EER** | **TPR@FPR5%** | 分层 AUC (`A / B / C / D`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`acad_test400` 密封盲测 (`stripped`)** | 400 | **94.50%** | **95.88%** | **4.00%** | **0.9442** | **`0.9893`** | **5.50%** | **94.50%** | `0.9528 / 0.9979 / 0.9972 / 1.0000` |
+| **`acad_test400` 密封盲测 (`raw` 原图)** | 400 | **94.75%** | **94.53%** | **5.50%** | **0.9476** | **`0.9894`** | **5.00%** | **95.00%** | `0.9751 / 0.9990 / 0.9936 / 0.9919` |
+| **`acad_dev1000` 主测 (`stripped` Q78)** | 1,000 | **94.60%** | **95.51%** | **4.40%** | **0.9455** | **`0.9859`** | **4.60%** | **95.40%** | `0.9735 / 0.9985 / 0.9896 / 0.9823` |
+| **`U7` 严格未见集 (`stripped`)** | 700 | **94.43%** | **95.34%** | **4.57%** | **0.9437** | **`0.9825`** | **5.14%** | **94.86%** | 严格不参与标定常数拟合 |
+| **压测：高斯模糊 `σ=1.0 + Q82`** | 300 | **94.00%** | 91.77% | 8.67% | **0.9416** | **`0.9847`** | **6.00%** | **90.67%** | `0.9887 / 0.9954 / 0.9896 / 0.9778` |
+| **压测：极端重压 `JPEG Q55`** | 300 | **92.00%** | **94.37%** | **5.33%** | **0.9178** | **`0.9791`** | **7.33%** | **87.33%** | `0.9756 / 1.0000 / 0.9881 / 0.9544` |
+| **压测：社媒转码 `WebP Q75`** | 300 | **88.33%** | **97.52%** | **2.00%** | **0.8708** | **`0.9638`** | **8.67%** | **85.33%** | `0.9875 / 0.9945 / 0.9847 / 0.8500` |
+| **压测：降采样 `0.6× + Q82`** | 300 | **87.33%** | **94.44%** | **4.67%** | **0.8623** | **`0.9528`** | **11.33%** | **82.67%** | `0.9870 / 0.9743 / 0.9842 / 0.8267` |
 
 ---
 
 ## 内置试测卷宗
 
-`platform/demos/` 内置 6 张零元数据学术样本，打开 Web 工作台点击即可一键运行全流程取证：
+`platform/demos/` 内置 6 张零元数据学术样本，打开 Web 工作台点击即可一键体验全流程四轨取证与神经异常热力图：
 
 <div align="center">
 <table>
@@ -152,7 +160,9 @@ flowchart LR
 
 ## 快速启动
 
-### Docker 一键部署（推荐）
+### Docker 一键部署（多阶段纯 CPU 精简镜像，推荐）
+
+`Dockerfile` 在 Stage 1 自动利用仓库 `weights/` 中仅 `39 MB` 的 Effort SVD-LoRA 轻量适配器重建无损 `W8A32` 纯 CPU ONNX 探针，Stage 2 交付**零 PyTorch、零 GPU 依赖**的生产运行时镜像：
 
 ```bash
 git clone https://github.com/Tongshiyan/Holmes.git
@@ -169,20 +179,24 @@ docker run -d --name holmes-221b -p 8080:8080 \
 curl -fsS http://127.0.0.1:8080/readyz
 ```
 
-兼容任意 OpenAI-Compatible 多模态接口（vLLM、SGLang、OpenRouter、OpenAI、DashScope 等），亦可在 Web 界面 `Settings → Models` 中随时热修改。如需演示访问口令保护，附加 `-e HOLMES_ACCESS_CODE="passcode"` 即可。
+兼容任意 OpenAI-Compatible 多模态接口（vLLM、SGLang、OpenRouter、OpenAI、DashScope 等），亦可在 Web 界面 `Settings → Models` 中热修改；附加 `-e HOLMES_ACCESS_CODE="passcode"` 即可启用访问口令门禁。
 
-### 本地启动与离线纯 CPU 物理冒烟
+### 本地启动与离线纯 CPU 冒烟
 
 ```bash
-# 安装 Node (@deepseek-ai/dsh) 与轻量 Python 依赖（无需 PyTorch 与 GPU）
+# 1. 安装 Node (@deepseek-ai/dsh) 与轻量 Python 运行时
 (cd runtime && npm ci --omit=dev)
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r runtime/requirements.txt
 
-# 1. 离线运行 ~120ms 纯 CPU 物理引擎（零 API Key、零网络）
-python3 -c 'import json, sys; sys.path.insert(0, "engine"); import forensic_tools as ft; r=json.loads(ft.analyze_optical_physics("platform/demos/case_04_flux2_local_edit.jpg")["text"]); print({k:r[k] for k in ("regime","physics_anomaly_prob","vae_rolloff_prob","plv16_prob")})'
+# 2. （可选，一次性）从 weights/ 轻量适配器构建无损 W8A32 ONNX 探针至 engine/assets/
+pip install torch timm onnx onnxscript safetensors
+python3 scripts/build_onnx_probe.py
 
-# 2. 启动独立 Web 工作台
+# 3. 离线运行纯 CPU 物理引擎 + Effort 视觉探针（无需 API Key）
+python3 -c 'import json, sys; sys.path.insert(0, "engine"); import forensic_tools as ft, visual_probe as vp; p=json.loads(ft.analyze_optical_physics("platform/demos/case_04_flux2_local_edit.jpg")["text"]); v=vp.analyze_visual_probe("platform/demos/case_04_flux2_local_edit.jpg", use_daemon=False); print("Physics:", p["regime"], p["vae_rolloff_prob"], "| Effort Probe:", v.get("probe_prob"), v.get("per_model_prob"))'
+
+# 4. 启动独立 Web 工作台
 cp .env.example .env   # 填写 LLM_BASE_URL / LLM_API_KEY / LLM_MODEL
 set -a && source .env && set +a
 sh platform/entrypoint.sh
@@ -206,7 +220,7 @@ sh platform/entrypoint.sh
 
 ```bibtex
 @misc{holmes221b2026,
-  title  = {Holmes 221B: Codec-Orthogonal Pure-CPU Physics and Parallel 2-View MLLM for Explainable Deepfake and AIGC Forensics},
+  title  = {Holmes 221B: Four-Track Orthogonal Forensics with Codec-Invariant Physics, Effort SVD-LoRA Probes, and Parallel 2-View MLLM},
   author = {Tongshiyan and ysusysuxux and zhuojin1230},
   year   = {2026},
   url    = {https://github.com/Tongshiyan/Holmes}

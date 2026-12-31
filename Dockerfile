@@ -38,6 +38,8 @@ RUN set -eux; \
         xz-utils \
         procps \
         libglib2.0-0 \
+        libgl1 \
+        libxcb1 \
         libgomp1 \
         libjpeg62-turbo \
         libwebp7 \

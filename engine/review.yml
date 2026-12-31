@@ -1,0 +1,57 @@
+# Official DeepSeek Harness patch for standalone AIGC / Deepfake Image Forensics Engine
+- id: session-log-deepseek
+  disabled: true
+- id: plugin-package-inventory-deepseek
+  disabled: true
+- id: llm-deepseek
+  disabled: true
+- id: tool-fs
+  disabled: true
+- id: tool-working-directory
+  disabled: true
+- id: persistent-bash
+  disabled: true
+- id: persistent-pwsh
+  disabled: true
+- id: terminal-bash
+  disabled: true
+- id: terminal-pwsh
+  disabled: true
+- id: sandbox-policy
+  config:
+    mode: read-only
+    workspaceRoot: !!js process.cwd()
+- insert:
+    - id: llm-pi-ai
+      name: '@deepseek-ai/dsh-llm-pi-ai'
+      config:
+        providers:
+          qwen-aigc:
+            api: openai-completions
+            baseURL: !!js process.env.LLM_BASE_URL || process.env.QWEN_BASE_URL || 'https://api.openai.com/v1'
+            apiKeyEnv: QWEN_API_KEY
+            timeoutMs: 48000
+            streamIdleTimeoutMs: 30000
+            retryPolicy:
+              mode: normal
+              maxRetries: 2
+            compat:
+              supportsDeveloperRole: false
+              maxTokensField: max_tokens
+              thinkingFormat: openai
+              supportsReasoningEffort: true
+            models:
+              - id: !!js process.env.AIGC_MODEL_ID
+                name: !!js process.env.AIGC_MODEL_ID
+                input:
+                  - text
+                  - image
+                reasoningEfforts:
+                  'off': 'off'
+                  low: low
+                  medium: medium
+                  high: high
+                contextWindow: 262144
+                maxTokens: 4096
+    - id: aigc-tools
+      name: !!js process.env.AIGC_PLUGIN

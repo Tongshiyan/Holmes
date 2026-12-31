@@ -1,0 +1,30 @@
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Node & DSH runtime caches
+node_modules/
+runtime/node_modules/
+platform/.dsh-home/
+platform/artifacts/
+platform/workspace/
+
+# Benchmark datasets & run artifacts
+eval_data/
+runs/
+*.jsonl
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

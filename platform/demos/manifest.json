@@ -1,0 +1,64 @@
+{
+  "demos": [
+    {
+      "id": "case_01_df40_faceswap",
+      "filename": "case_01_df40_faceswap.jpg",
+      "url": "/__holmes/demo-files/case_01_df40_faceswap.jpg",
+      "badge": "DF40 深度换脸",
+      "badge_tone": "crimson",
+      "title": "低清视频换脸（DeepFaceLab）",
+      "subtitle": "256px 对抗去元数据 Q78 · 纯 CPU SRM-KV 混叠与色度物理精准破译",
+      "prompt": "请调用 holmes_investigate 对这张去元数据后的视频人物帧进行三轨正交取证，重点排查低清视频深度换脸/人脸重演的底层光学与色度残差信号。"
+    },
+    {
+      "id": "case_02_insightface_512",
+      "filename": "case_02_insightface_512.jpg",
+      "url": "/__holmes/demo-files/case_02_insightface_512.jpg",
+      "badge": "512px 真实底图换脸",
+      "badge_tone": "amber",
+      "title": "真实场景人像换脸（InsightFace）",
+      "subtitle": "512px 对抗去元数据 · 1:1 人脸-发丝聚焦拼板 + 人脸内部 1px 自相关检出",
+      "prompt": "请调用 holmes_investigate 深度核查这张新闻/赛事人像照片是否存在局部换脸或人脸重绘，对比人脸皮肤与周围发丝、文字和背景的锐度及高频物理一致性。"
+    },
+    {
+      "id": "case_03_frontier_2026_aigc",
+      "filename": "case_03_frontier_2026_aigc.jpg",
+      "url": "/__holmes/demo-files/case_03_frontier_2026_aigc.jpg",
+      "badge": "2026 前沿 AIGC",
+      "badge_tone": "crimson",
+      "title": "前沿高拟真文生图（Seedream-5）",
+      "subtitle": "无元数据 Q78 重压 · 并行双视角视觉 + Bayer/小波物理双重锁定",
+      "prompt": "请调用 holmes_investigate 对这张无元数据高拟真图像进行全维度 AI 鉴真，结合并行双视角视觉取证与 Bayer/Haar 小波物理遥测给出裁决。"
+    },
+    {
+      "id": "case_04_flux2_local_edit",
+      "filename": "case_04_flux2_local_edit.jpg",
+      "url": "/__holmes/demo-files/case_04_flux2_local_edit.jpg",
+      "badge": "局部 AI 编辑",
+      "badge_tone": "cyan",
+      "title": "指令式局部 AI 编辑（FLUX.2）",
+      "subtitle": "无元数据 Q78 重压 · 抗散景焦内 VAE 高频滚降 + 局部块 SRM 离散度检出",
+      "prompt": "请调用 holmes_investigate 排查这张高分辨率照片是否存在指令式局部 AI 编辑或全图扩散重解码痕迹，并给出三轨遥测依据。"
+    },
+    {
+      "id": "case_05_authentic_docci",
+      "filename": "case_05_authentic_docci.jpg",
+      "url": "/__holmes/demo-files/case_05_authentic_docci.jpg",
+      "badge": "自然实拍真迹",
+      "badge_tone": "emerald",
+      "title": "去 EXIF 高清自然实拍（反误杀）",
+      "subtitle": "全剥离元数据 Q78 · 验证视觉与相机光学物理一致判定真实拍摄",
+      "prompt": "请调用 holmes_investigate 客观鉴别这张已剥离 EXIF 的高质感照片究竟是真实相机拍摄还是 AI 生成/编辑。"
+    },
+    {
+      "id": "case_06_authentic_portrait",
+      "filename": "case_06_authentic_portrait.jpg",
+      "url": "/__holmes/demo-files/case_06_authentic_portrait.jpg",
+      "badge": "人像真迹反误杀",
+      "badge_tone": "emerald",
+      "title": "真实新闻人像摄影（反换脸误杀）",
+      "subtitle": "512px 去元数据人像 · 1:1 双眼/口齿与人脸内部高频物理一致判真",
+      "prompt": "请调用 holmes_investigate 核查这张去元数据人像照片是否经过 AI 换脸或生成，严格避免对真实新闻人像产生误杀。"
+    }
+  ]
+}

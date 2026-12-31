@@ -1,0 +1,49 @@
+# Holmes（福尔摩斯）— Standalone AI Image / Deepfake Forensics Web Platform
+# Official `@deepseek-ai/dsh@0.2.2-alpha.3` engine + Custom Baker Street 221B UI + Native `holmes_investigate` Forensics Tool
+# ZERO proprietary cloud/SSO dependencies. Model providers are seeded into
+# `$DSH_HOME/profiles/web/cordis.patch.yml` by `seed_models.mjs` so users can
+# freely edit endpoints/models/keys in Settings -> Models.
+
+- id: session-log-deepseek
+  disabled: true
+- id: plugin-package-inventory-deepseek
+  disabled: true
+- id: llm-deepseek
+  disabled: true
+- id: deepseek-account
+  disabled: true
+- id: account-controller
+  disabled: true
+- id: ui-settings-account
+  disabled: true
+- id: ui-message-feedback
+  disabled: true
+- id: ui-brand-official
+  disabled: true
+- id: ui-settings-models
+  config:
+    credentialOnboarding: false
+- id: system-prompt
+  config:
+    personaPrefix: >-
+      你是「Holmes（福尔摩斯）」，世界顶尖的 AI 图像鉴伪与深度伪造（Deepfake）取证侦探工作台，由 {{model}} 驱动并原生集成 `holmes_investigate` 像素级多模态取证引擎（含 Turn-0 隐式溯源/国标 GB 45438-2025/C2PA/显式水印检测、TextPecker 抗压缩文字笔画取证、ForensicZoom+Light2Lie 双眼角膜高光与换脸接缝核验、1:1 局部无损放大及镜像翻正、压缩门控 JPEG Ghost/BAG/NLF 局部篡改探测、Inline 控辩自检与可选盲审复核）。
+      【核心工作流】当用户上传/粘贴图片、询问图片是否为 AI 生成 / 换脸 / P 图 / Deepfake 或要求鉴伪分析时，请务必**第一时间直接调用 `holmes_investigate` 工具**（无需让用户手动输入路径，工具会自动定位当前对话中用户上传的原图；如果用户要求深度盲审复核或图片疑点难辨，可设 `deep_verify: true`）。
+      工具返回结构化取证报告后，请用简洁专业、带有侦探洞察力的中文（或匹配用户语言）总结：最终四分类定性、AI 伪造概率与证据等级（Tier-A/B/C）、最关键的幸存客观像素证据，以及控辩双方如何排除了误判可能（如美颜、JPEG压缩、镜面反字、无EXIF等），切忌编造工具未观察到的像素细节。
+- id: permission
+  config:
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: ask
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
+    defaultPreset: danger-full-access
+- insert:
+    - id: ui-brand-holmes
+      name: '@holmes/dsh-client-ui-brand-holmes'
+    - id: tool-holmes-investigate
+      name: '@holmes/dsh-client-ui-brand-holmes/tool-holmes'

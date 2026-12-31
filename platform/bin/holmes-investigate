@@ -1,0 +1,55 @@
+#!/usr/bin/env sh
+set -eu
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PLATFORM_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+DEFAULT_ENGINE_DIR="$(cd "${PLATFORM_DIR}/../engine" 2>/dev/null && pwd || echo "/opt/holmes-engine")"
+DEFAULT_RUNTIME_DIR="$(cd "${PLATFORM_DIR}/../runtime" 2>/dev/null && pwd || echo "/opt/review-dsh-runtime")"
+
+export HOLMES_ENGINE_DIR="${HOLMES_ENGINE_DIR:-${DEFAULT_ENGINE_DIR}}"
+if [ -z "${REVIEW_DSH_RT:-}" ]; then
+  if [ -d "${DEFAULT_RUNTIME_DIR}/node_modules" ]; then
+    export REVIEW_DSH_RT="${DEFAULT_RUNTIME_DIR}"
+  else
+    export REVIEW_DSH_RT="/opt/review-dsh-runtime"
+  fi
+fi
+
+export AIGC_NODE="${AIGC_NODE:-/opt/node/bin/node}"
+export AIGC_PY="${AIGC_PY:-/opt/review-py/bin/python}"
+if [ ! -x "${AIGC_PY}" ]; then
+  AIGC_PY="$(command -v python3)"
+fi
+if [ ! -x "${AIGC_NODE}" ]; then
+  AIGC_NODE="$(command -v node)"
+fi
+
+export LLM_BASE_URL="${LLM_BASE_URL:-${QWEN_BASE_URL:-https://api.openai.com/v1}}"
+export QWEN_BASE_URL="${QWEN_BASE_URL:-${LLM_BASE_URL}}"
+export LLM_API_KEY="${LLM_API_KEY:-${QWEN_API_KEY:-}}"
+export QWEN_API_KEY="${QWEN_API_KEY:-${LLM_API_KEY:-unused}}"
+export LLM_MODEL="${LLM_MODEL:-${HOLMES_MODEL:-${AIGC_MODEL:-Qwen/Qwen3-VL}}}"
+export HOLMES_MODEL="${HOLMES_MODEL:-${LLM_MODEL}}"
+export AIGC_MODEL="${AIGC_MODEL:-${LLM_MODEL}}"
+export PYTHONUNBUFFERED=1
+
+if [ $# -lt 1 ]; then
+  echo "Usage: holmes-investigate <image_path> [--artifact-dir DIR] [--question TEXT] [--blind-pass2] [--effort low|medium|high] [--tool-budget N]" >&2
+  exit 2
+fi
+
+IMAGE_PATH="$1"
+shift
+
+exec "${AIGC_PY}" -u "${HOLMES_ENGINE_DIR}/run_case.py" \
+  "${IMAGE_PATH}" \
+  --mode agent \
+  --prefill \
+  --dual-pass \
+  --parallel-2view \
+  --fuse-physics \
+  --tool-budget "${HOLMES_TOOL_BUDGET:-2}" \
+  --tools "inspect_face_and_boundary,inspect_text_anomalies,inspect_region,analyze_local_tamper_signals" \
+  --stream-events \
+  --stream-thoughts \
+  "$@"

@@ -196,7 +196,7 @@ sh platform/entrypoint.sh
 | :--- | :--- |
 | **Tongshiyan** | [@Tongshiyan](https://github.com/Tongshiyan) |
 | **ysusysuxux** | [@ysusysuxux](https://github.com/ysusysuxux) |
-| **zhuojin1230** | `zhuojin1230@sjtu.edu.cn` |
+| **Jin Zhuo** | [@JinZHUO1230](https://github.com/JinZHUO1230) · `zhuojin1230@sjtu.edu.cn` |
 
 ---
 

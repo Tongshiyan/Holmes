@@ -38,8 +38,6 @@ RUN set -eux; \
         xz-utils \
         procps \
         libglib2.0-0 \
-        libgl1 \
-        libxcb1 \
         libgomp1 \
         libjpeg62-turbo \
         libwebp7 \
@@ -69,6 +67,10 @@ RUN python3 -m venv /opt/review-py \
     && /opt/review-py/bin/pip install --no-cache-dir \
          -i "${PIP_INDEX_URL}" \
          -r /tmp/requirements.txt \
+    && (/opt/review-py/bin/pip uninstall -y opencv-python || true) \
+    && /opt/review-py/bin/pip install --no-cache-dir --force-reinstall --no-deps \
+         -i "${PIP_INDEX_URL}" \
+         "opencv-python-headless>=4.8" \
     && rm -f /tmp/requirements.txt
 
 # Copy Holmes v33 pure-CPU forensics engine and standalone Baker Street 221B web platform

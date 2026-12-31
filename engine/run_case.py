@@ -510,6 +510,19 @@ def _fuse_orthogonal_scores(
     }
 
 
+def _clean_json_val(v: Any) -> Any:
+    """Recursively normalize floats so JSON output is strictly lossless (-0.0 -> 0.0, NaN/Inf -> None)."""
+    if isinstance(v, float):
+        if not math.isfinite(v):
+            return None
+        return 0.0 if v == 0.0 else v
+    if isinstance(v, dict):
+        return {str(k): _clean_json_val(val) for k, val in v.items()}
+    if isinstance(v, (list, tuple)):
+        return [_clean_json_val(x) for x in v]
+    return v
+
+
 def run_single_case(
     img_path: str,
     *,
@@ -536,7 +549,7 @@ def run_single_case(
 
     def _emit_stream(ev: dict[str, Any]):
         if stream_events:
-            sys.stdout.write(json.dumps(ev, ensure_ascii=False) + "\n")
+            sys.stdout.write(json.dumps(_clean_json_val(ev), ensure_ascii=False, allow_nan=False) + "\n")
             sys.stdout.flush()
 
     try:
@@ -1089,4 +1102,4 @@ if __name__ == "__main__":
         artifact_dir=a.artifact_dir or None,
     )
     if not a.stream_events:
-        print(json.dumps(res, ensure_ascii=False, indent=2))
+        print(json.dumps(_clean_json_val(res), ensure_ascii=False, indent=2, allow_nan=False))

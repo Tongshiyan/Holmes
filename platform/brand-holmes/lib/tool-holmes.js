@@ -71,7 +71,16 @@ const TIER_CN = {
 function sanitizeJson(value) {
   if (value === undefined) return null;
   try {
-    return JSON.parse(JSON.stringify(value));
+    return JSON.parse(
+      JSON.stringify(value, (_k, v) => {
+        if (typeof v === 'bigint') return Number(v);
+        if (typeof v === 'number') {
+          if (!Number.isFinite(v)) return null;
+          if (Object.is(v, -0)) return 0;
+        }
+        return v;
+      })
+    );
   } catch {
     return String(value);
   }
@@ -699,9 +708,11 @@ export function createHolmesInvestigateTool(ctx, options = {}) {
           regions,
         };
 
+        const cleanReport = sanitizeJson(report);
+
         // Persist dossier JSON for Caseboard reload & export
         try {
-          fs.writeFileSync(path.join(runDir, 'result.json'), JSON.stringify(report, null, 2), 'utf8');
+          fs.writeFileSync(path.join(runDir, 'result.json'), JSON.stringify(cleanReport, null, 2), 'utf8');
         } catch {}
 
         // Save up to 4 forensic evidence images into native DSH attachments store
@@ -716,7 +727,7 @@ export function createHolmesInvestigateTool(ctx, options = {}) {
                 mediaType: 'image/jpeg',
                 name: art.file,
               });
-              savedAttachments.push({ hint: art.hint || art.file, attachment: att });
+              savedAttachments.push({ hint: art.hint || art.file, attachment: sanitizeJson(att) });
             } catch {
               // non-fatal
             }
@@ -724,11 +735,11 @@ export function createHolmesInvestigateTool(ctx, options = {}) {
         }
 
         projector.finishAll('取证完成', false);
-        return {
-          summary: buildHumanSummary(report),
-          report,
+        return sanitizeJson({
+          summary: buildHumanSummary(cleanReport),
+          report: cleanReport,
           attachments: savedAttachments,
-        };
+        });
       } catch (err) {
         projector.finishAll(err instanceof Error ? err.message : String(err), true);
         throw err;
